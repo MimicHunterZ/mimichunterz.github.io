@@ -31,9 +31,7 @@
   margin-top: 28px;
 }
 .pj-cover {
-  display: block;
-  width: 100%;
-  height: auto;
+  aspect-ratio: 1402 / 1122;
   border-radius: 16px;
 }
 .pj-reading {

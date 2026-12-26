@@ -1,5 +1,6 @@
 ---
 import Back from "./Back.astro";
+import ProjectCover from "./ProjectCover.astro";
 import ProjectBoot from "./ProjectBoot.astro";
 import { projects } from "../lib/projects";
 import "../styles/projects.css";
@@ -33,7 +34,7 @@ import "../styles/projects.css";
             <b>Pocket</b> Journal
           </span>
           <span class="pj-sticker">
-            <img src={project.cover} width="320" height="160" alt="" />
+            <ProjectCover project={project} alt="" />
             <span class="pj-caption">
               <b>{project.repo}</b>
               <span>{project.serial}</span>

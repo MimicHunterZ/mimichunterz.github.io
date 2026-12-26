@@ -1,4 +1,5 @@
 ---
+import ProjectCover from "./ProjectCover.astro";
 import { mobileUse } from "../lib/projects";
 ---
 
@@ -8,7 +9,7 @@ import { mobileUse } from "../lib/projects";
       <div class="cartridge">
         <b>Pocket Journal</b>
         <div>
-          <img src={mobileUse.cover} alt="" />
+          <ProjectCover project={mobileUse} alt="" />
           <strong>
             {mobileUse.repo} <small>{mobileUse.serial}</small>
           </strong>
@@ -32,7 +33,7 @@ import { mobileUse } from "../lib/projects";
           </div>
           <div class="screen">
             <div class="lcd">
-              <img src={mobileUse.cover} alt="" />
+              <ProjectCover project={mobileUse} alt="" />
               <strong>
                 {mobileUse.repo} <small>BOOT</small>
               </strong>
@@ -253,13 +254,9 @@ import { mobileUse } from "../lib/projects";
     background: #f8f4df;
     box-shadow: 0 0 0 2px #18100528;
   }
-  .cartridge img,
-  .lcd img {
-    width: 100%;
+  .cartridge :global(.project-cover),
+  .lcd :global(.project-cover) {
     height: 71%;
-    display: block;
-    object-fit: cover;
-    object-position: center 64%;
   }
   strong {
     display: flex;
@@ -273,7 +270,7 @@ import { mobileUse } from "../lib/projects";
   small {
     font: 700 0.5em/1 var(--mono);
   }
-  .cartridge img {
+  .cartridge :global(.project-cover) {
     border-bottom: 0.005em solid var(--orange);
   }
   .cartridge i {

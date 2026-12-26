@@ -214,12 +214,8 @@
     #fff0 55%
   );
 }
-.pj-sticker img {
-  display: block;
-  width: 100%;
+.pj-sticker .project-cover {
   height: 72%;
-  object-fit: cover;
-  object-position: center 64%;
 }
 .pj-caption {
   height: 28%;

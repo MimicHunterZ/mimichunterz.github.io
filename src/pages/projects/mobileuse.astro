@@ -1,5 +1,6 @@
 ---
 import Site from "../../layouts/Site.astro";
+import ProjectCover from "../../components/ProjectCover.astro";
 import ProjectBoot from "../../components/ProjectBoot.astro";
 import { mobileUse as project } from "../../lib/projects";
 import { loadVault } from "../../lib/vault";
@@ -65,13 +66,10 @@ const articles = loadVault().articlesForProject(project.repo);
           </a>
         </div>
       </div>
-      <img
+      <ProjectCover
         class="pj-cover"
-        src={project.cover}
-        width="1402"
-        height="1122"
+        project={project}
         alt="戴护目镜的小猫在层层展开的手机里探查发光的电路"
-        fetchpriority="high"
       />
     </div>
     {articles.length > 0 && (

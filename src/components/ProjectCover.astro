@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import type { mobileUse } from "../lib/projects";
+
+interface Props {
+  project: typeof mobileUse;
+  alt: string;
+  class?: string;
+}
+
+const { project, alt, class: className } = Astro.props;
+const detail = Astro.url.pathname === project.url;
+const sizes = detail
+  ? "(max-width: 760px) 89vw, min(48vw, 546px)"
+  : "(max-width: 760px) min(52vw, 23.52svh, 223px), min(24.3vw, 32vh, 278px)";
+---
+
+<span
+  class:list={["project-cover", className]}
+  style={{ "--preview": `url(${project.preview})` }}
+>
+  <Image
+    src={project.cover}
+    widths={[320, 560, 840, 1120, project.cover.width]}
+    sizes={sizes}
+    format="webp"
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+    alt={alt}
+  />
+</span>
+
+<script>
+  for (const image of document.querySelectorAll<HTMLImageElement>(
+    ".project-cover img",
+  )) {
+    const reveal = () => image.classList.add("ready");
+    image.decode().then(reveal, () => {
+      if (image.complete && image.naturalWidth) reveal();
+      else image.addEventListener("load", reveal, { once: true });
+    });
+  }
+</script>
+
+<style>
+  .project-cover {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+  .project-cover::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+    background: var(--preview) center 64% / cover;
+    filter: blur(5px);
+  }
+  img {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 64%;
+  }
+  @media (scripting: enabled) {
+    img:not(.ready) {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transition: opacity 240ms ease-out;
+    }
+  }
+</style>
