@@ -6,16 +6,16 @@ interface Props {
   title?: string;
   description?: string;
   home?: boolean;
-  article?: boolean;
+  reading?: boolean;
 }
 const {
   title,
   description = "MimicHunterZ 的 Android、Flutter 开发笔记与生活记录。",
   home = false,
-  article = false,
+  reading = false,
 } = Astro.props;
-const light = home ? "#63bceb" : article ? "#86cbf4" : "#f7f6f0";
-const dark = home ? "#101637" : article ? "#090f2f" : "#171b24";
+const light = home ? "#63bceb" : reading ? "#86cbf4" : "#f7f6f0";
+const dark = home ? "#101637" : reading ? "#090f2f" : "#171b24";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -39,7 +39,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/cat.svg" />
   </head>
-  <body class:list={{ article }}>
+  <body class:list={{ reading }}>
+    {reading && <div class="reading-sky" aria-hidden="true"></div>}
     <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <symbol id="magnify" viewBox="0 0 24 24">

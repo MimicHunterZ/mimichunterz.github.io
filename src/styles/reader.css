@@ -1,3 +1,73 @@
+body.reading {
+  --paper: light-dark(#f6f7f5, #10172b);
+  --ink: light-dark(#182943, #e5e8f3);
+}
+.reading-sky {
+  --sky-top: min(0px, 130px - 9vw);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  pointer-events: none;
+  height: min(31vw, 440px);
+  image-rendering: pixelated;
+  mask-image:
+    linear-gradient(black 132px, transparent 300px),
+    radial-gradient(ellipse 52% 210px at 6% 151px, black 35%, transparent);
+  background: #10172b url("../assets/reader-night.webp") center var(--sky-top) /
+    100% auto no-repeat;
+}
+.reading-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f6f7f5 url("../assets/reader-day.webp") center var(--sky-top) /
+    100% auto no-repeat;
+  transition: opacity 0.45s ease-in-out;
+}
+:root[data-theme="dark"] .reading-sky::before {
+  opacity: 0;
+}
+@media (max-width: 1159px) {
+  .reading-sky {
+    mask-image: linear-gradient(black 7vw, #0005 14vw, transparent 26vw);
+  }
+}
+@media (min-width: 741px) {
+  body:has(.rd-list) .reading-sky {
+    --edge: max(50px, 50vw - 400px);
+    mask-image:
+      linear-gradient(
+        black min(9vw, 106px),
+        #0005 min(13vw, 154px),
+        transparent 260px
+      ),
+      radial-gradient(
+        ellipse var(--edge) 180px at 0 150px,
+        black 15%,
+        transparent
+      ),
+      radial-gradient(
+        ellipse var(--edge) 150px at 100% 115px,
+        black 15%,
+        transparent
+      );
+  }
+}
+@media (max-width: 740px) {
+  .reading-sky {
+    --sky-top: min(0px, 86px - 21.35vw);
+    height: min(63vw, 280px);
+    mask-image: linear-gradient(black 82px, #0009 122px, transparent 220px);
+    background-image: url("../assets/reader-night-mobile.webp");
+  }
+  .reading-sky::before {
+    background-image: url("../assets/reader-day-mobile.webp");
+  }
+}
+body.reading .reader {
+  --label: light-dark(#415773, #bdc9e6);
+  --rule: light-dark(#25375028, #cfddff2b);
+}
 .reader {
   --rule: light-dark(#dcdad0, #353c4a);
   --label: light-dark(#726f66, var(--muted));
