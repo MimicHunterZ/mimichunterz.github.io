@@ -1,0 +1,126 @@
+---
+const choices = [
+  ["light", "浅色"],
+  ["dark", "深色"],
+  ["system", "跟随系统"],
+];
+---
+
+<svg style="display:none" aria-hidden="true" width="0" height="0">
+  <symbol id="theme-light" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.5" />
+    <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+  </symbol>
+  <symbol id="theme-dark" viewBox="0 0 24 24">
+    <path d="M20.7 14.3a9 9 0 0 1-11-11 9.1 9.1 0 1 0 11 11Z" />
+    <path d="M17 3.5v5m-2.5-2.5h5" />
+  </symbol>
+  <symbol id="theme-system" viewBox="0 0 24 24">
+    <rect x="2" y="4" width="20" height="13.5" rx="2" />
+    <path d="M12 17.5V21M8 21h8" />
+  </symbol>
+</svg>
+<details id="theme-picker">
+  <summary aria-label="切换主题" title="切换主题">
+    <svg class="icon sun" aria-hidden="true">
+      <use href="#theme-light" />
+    </svg>
+    <svg class="icon moon" aria-hidden="true">
+      <use href="#theme-dark" />
+    </svg>
+  </summary>
+  <div role="group" aria-label="主题">
+    {choices.map(([value, label]) => (
+      <button type="button" value={value}>
+        <svg class="icon" aria-hidden="true">
+          <use href={`#theme-${value}`} />
+        </svg>
+        {label}
+        <svg class="icon check" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m5 12 4.5 4.5L19 7" />
+        </svg>
+      </button>
+    ))}
+  </div>
+</details>
+
+<style>
+  details {
+    position: relative;
+  }
+  summary {
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 42px;
+    margin-inline: -7px;
+    list-style: none;
+    border-radius: 6px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--orange);
+  }
+  summary:hover,
+  details[open] summary {
+    color: var(--orange);
+  }
+  summary .icon {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.35s,
+      transform 0.45s;
+  }
+  :global(:root[data-theme="light"]) .moon,
+  :global(:root[data-theme="dark"]) .sun {
+    opacity: 0;
+    transform: rotate(-36deg) scale(0.7);
+  }
+  div {
+    position: absolute;
+    inset: calc(100% + 3px) -8px auto auto;
+    padding: 5px;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: light-dark(#fffef9, #232936);
+    color: light-dark(#242520, #e6e6df);
+    box-shadow:
+      0 8px 32px #1015281c,
+      0 2px 6px #1015280a;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    width: 142px;
+    height: 40px;
+    gap: 11px;
+    padding-inline: 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  button .icon {
+    width: 17px;
+    height: 17px;
+  }
+  button:is(:hover, :focus-visible) {
+    background: light-dark(#f2f1ea, #313948);
+    outline-offset: -2px;
+  }
+  .check {
+    margin-left: auto;
+    color: var(--orange);
+    stroke-width: 2.5;
+  }
+  button:not([aria-pressed="true"]) .check {
+    visibility: hidden;
+  }
+  @media (scripting: none) {
+    details {
+      display: none;
+    }
+  }
+</style>

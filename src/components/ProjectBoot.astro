@@ -177,6 +177,11 @@ import { mobileUse } from "../lib/projects";
     animation: appear var(--time) both;
     pointer-events: none;
   }
+  :global(:root[data-theme="dark"]) dialog[open]::before {
+    background:
+      radial-gradient(var(--hair) 1px, transparent 1px) center / 19px 19px,
+      radial-gradient(ellipse at 44% 35%, #343f59, var(--paper) 75%);
+  }
   dialog[open]::after {
     background: var(--paper);
     animation: veil var(--time) both;
@@ -194,6 +199,9 @@ import { mobileUse } from "../lib/projects";
   }
   button:hover {
     color: var(--orange);
+  }
+  :global(:root[data-theme="dark"]) button:not(:hover) {
+    color: var(--ink);
   }
   button .icon {
     width: 16px;

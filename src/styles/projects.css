@@ -5,8 +5,17 @@
   --rule: #d8d7cd;
   --dim: #6e6c63;
   --accent: #c34418;
+  --copy: #494942;
+  --dots: #a39c887a;
   --serif: "Iowan Old Style", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
   --code: Menlo, var(--mono);
+}
+:root[data-theme="dark"] .pj {
+  --rule: var(--hair);
+  --dim: var(--muted);
+  --accent: var(--orange);
+  --copy: #c9ced7;
+  --dots: #a7bbdc57;
 }
 .pj :where(h1, h2, h3, p, pre, figure) {
   margin: 0;
@@ -94,8 +103,8 @@
   position: absolute;
   inset: -6%;
   z-index: -1;
-  background: radial-gradient(#a39c887a 0.85px, transparent 1px) 50% 50% / 14px
-    14px;
+  background: radial-gradient(var(--dots) 0.85px, transparent 1px) 50% 50% /
+    14px 14px;
   mask-image: radial-gradient(ellipse, black 38%, transparent 71%);
 }
 .pj-cart {
@@ -292,7 +301,7 @@
 .pj p {
   font-size: 16px;
   line-height: 1.95;
-  color: #494942;
+  color: var(--copy);
   text-wrap: balance;
 }
 .pj-info p {
@@ -322,6 +331,19 @@
 }
 .pj-primary:hover svg {
   color: white;
+}
+:root[data-theme="dark"] .pj-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+:root[data-theme="dark"] .pj-primary svg {
+  color: #b84019;
+}
+:root[data-theme="dark"] .pj-primary:hover {
+  background: var(--orange);
+}
+:root[data-theme="dark"] .pj-primary:hover svg {
+  color: inherit;
 }
 @media (max-width: 760px) {
   .pj {

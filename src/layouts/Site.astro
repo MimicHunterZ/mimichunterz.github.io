@@ -1,4 +1,6 @@
 ---
+import ThemePicker from "../components/ThemePicker.astro";
+import theme from "../lib/theme.js?raw";
 import "../styles/site.css";
 interface Props {
   title?: string;
@@ -21,7 +23,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content={home ? "#101637" : "#f7f6f0"} />
+    <meta
+      name="theme-color"
+      content={home ? "#101637" : "#f7f6f0"}
+      data-light={home ? "#63bceb" : "#f7f6f0"}
+      data-dark={home ? "#101637" : "#171b24"}
+    />
+    <script is:inline set:html={theme}></script>
     <title>{title ? title+' · MimicHunterZ' : 'Pocket Journal · MimicHunterZ'}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -94,18 +102,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             <use href="#magnify" />
           </svg>
         </a>
-        {home && (
-          <button id="skymode" aria-label="切换到白天" title="切换到白天">
-            <svg class="icon" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4.5" />
-              <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
-            </svg>
-            <svg class="icon" viewBox="0 0 24 24">
-              <path d="M20.7 14.3a9 9 0 0 1-11-11 9.1 9.1 0 1 0 11 11Z" />
-              <path d="M17 3.5v5m-2.5-2.5h5" />
-            </svg>
-          </button>
-        )}
+        <ThemePicker />
       </nav>
     </header>
 

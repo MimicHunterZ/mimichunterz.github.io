@@ -5,7 +5,6 @@ export function createPanorama() {
 		stars = sky.querySelector("#twinkle");
 	daySky.id = "daylight";
 	nightSky.after(daySky);
-	const button = document.querySelector("#skymode");
 	const { sin, cos, abs, floor, round, min, max, sqrt, PI } = Math;
 	const lerp = (a, b, t) => a + (b - a) * t;
 	const clip = (t) => min(1, max(0, t));
@@ -428,18 +427,5 @@ export function createPanorama() {
 		draw(nightSky, false);
 		draw(daySky, true);
 	}).observe(sky);
-
-	function updateTheme(day) {
-		document.body.classList.toggle("day", day);
-		button.title = day ? "切换到夜晚" : "切换到白天";
-		button.setAttribute("aria-label", button.title);
-		document.querySelector('meta[name="theme-color"]').content = day
-			? "#63bceb"
-			: "#101637";
-	}
-	updateTheme(history.state?.handheld?.day === true);
-	button.addEventListener("click", () => {
-		updateTheme(!document.body.classList.contains("day"));
-	});
 	return daySky;
 }

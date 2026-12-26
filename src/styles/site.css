@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --ink: #242520;
   --muted: #73736b;
   --paper: #f7f6f0;
@@ -9,6 +10,14 @@
   --w: min(var(--max), 89vw);
   --header: 94px;
   --foot: 72px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171b24;
+  --ink: #e6e6df;
+  --muted: #a7adbc;
+  --orange: #ff9163;
+  --hair: rgba(196, 207, 227, 0.17);
 }
 * {
   box-sizing: border-box;
@@ -57,7 +66,7 @@ button:disabled {
 }
 ::selection {
   background: #ffd1b3;
-  color: var(--ink);
+  color: #242520;
 }
 .icon {
   flex: none;
@@ -85,7 +94,7 @@ button:disabled {
 }
 .wordmark,
 .navbar nav,
-.navbar nav :is(a, button),
+.navbar nav > a,
 .controls,
 .controls button,
 .serial,
@@ -105,15 +114,11 @@ button:disabled {
   font-size: 14px;
   font-weight: 550;
 }
-.navbar nav :is(a, button) {
+.navbar nav > a {
   height: 42px;
   transition: color 0.18s;
 }
-.navbar nav :is(a, button):last-child {
-  margin-left: -8px;
-  width: 32px;
-}
-.navbar nav :is(a, button):is(:hover, [aria-current]),
+.navbar nav > a:is(:hover, [aria-current]),
 .see-all:hover {
   color: var(--orange);
 }
@@ -503,9 +508,6 @@ button:disabled {
   .wordmark svg {
     width: 32px;
   }
-  .navbar nav :is(a, button):last-child {
-    width: 26px;
-  }
   #stage {
     height: auto;
     display: flex;
@@ -665,7 +667,7 @@ body:has(#home:not([hidden])) {
   color: var(--ink);
   background: var(--sky);
 }
-body.day:has(#home:not([hidden])) {
+:root[data-theme="light"] body:has(#home:not([hidden])) {
   --sky: #d0effc;
   --ink: #142948;
   --orange: #c64116;
@@ -781,8 +783,8 @@ body:has(#home:not([hidden]))::after {
     translate: -14vw 8.4vw;
   }
 }
-.day #twinkle::before,
-.day #twinkle::after {
+:root[data-theme="light"] #twinkle::before,
+:root[data-theme="light"] #twinkle::after {
   visibility: hidden;
   opacity: 0;
   animation: none;
@@ -810,32 +812,20 @@ body:has(#home.open) #sky::after {
 .navbar nav {
   gap: 32px;
 }
-.navbar nav :is(a, button):last-child {
-  margin-left: 0;
-}
-#skymode {
-  width: 24px;
-}
-#skymode {
-  position: relative;
-}
-#skymode svg {
-  position: absolute;
-}
-body:not(.day) #skymode svg + svg,
-.day #skymode svg:first-child {
-  opacity: 0;
-  transform: rotate(-36deg) scale(0.72);
-}
 #daylight {
   position: absolute;
   inset: 0;
   opacity: 0;
 }
-.day #daylight {
+:root[data-theme="light"] #daylight {
   opacity: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
+  body:not(:has(#home)) {
+    transition:
+      background-color 0.24s,
+      color 0.2s;
+  }
   body:has(#home:not([hidden])) {
     --light-fade: 1s cubic-bezier(0.42, 0, 0.32, 1);
     transition:
@@ -854,11 +844,6 @@ body:not(.day) #skymode svg + svg,
     transition:
       opacity 0.48s,
       background-color var(--light-fade);
-  }
-  #skymode svg {
-    transition:
-      opacity 0.56s,
-      transform 0.72s;
   }
   #home .greeting,
   #home .recent time,
@@ -894,7 +879,7 @@ body:not(.day) #skymode svg + svg,
   height: auto;
   overflow: visible;
 }
-.day #home .intro h1 {
+:root[data-theme="light"] #home .intro h1 {
   filter: drop-shadow(0 4px 0 #fff8);
 }
 .greeting {
@@ -903,7 +888,7 @@ body:not(.day) #skymode svg + svg,
   font-size: clamp(16px, 1.28vw, 19px);
   line-height: 1.93;
 }
-.day .greeting {
+:root[data-theme="light"] .greeting {
   color: #20395a;
 }
 #home .latest {
@@ -989,7 +974,7 @@ body:not(.day) #skymode svg + svg,
   opacity: 0.49;
   background-image: radial-gradient(#d4d9ff65 0.92px, transparent 1px);
 }
-.day .open .technical {
+:root[data-theme="light"] .open .technical {
   background-image: radial-gradient(#152c5670 0.92px, transparent 1px);
 }
 .part {
@@ -998,7 +983,7 @@ body:not(.day) #skymode svg + svg,
 #leaders {
   stroke: #f5f2ffb8;
 }
-.day #leaders {
+:root[data-theme="light"] #leaders {
   stroke: #192540bd;
 }
 #leaders circle {
@@ -1062,9 +1047,6 @@ body:not(.day) #skymode svg + svg,
   .wordmark svg {
     width: 29px;
   }
-  .navbar nav :is(a, button):last-child {
-    width: 20px;
-  }
   #home .intro h1 {
     width: min(84vw, 378px);
     margin: 16px auto 15px;
@@ -1115,7 +1097,7 @@ body:not(.day) #skymode svg + svg,
   .recent time {
     font-size: 12px;
   }
-  .day .footline {
+  :root[data-theme="light"] .footline {
     color: #243452;
     text-shadow: none;
   }
@@ -1127,7 +1109,7 @@ body:not(.day) #skymode svg + svg,
   .wordmark {
     font-size: 14px;
   }
-  .navbar nav :is(a, button):first-child {
+  .navbar nav > a:first-child {
     font-size: 12px;
   }
   .controls {
@@ -1143,14 +1125,14 @@ body:not(.day) #skymode svg + svg,
 }
 
 @media (min-width: 801px) {
-  .day #home.open .footline {
+  :root[data-theme="light"] #home.open .footline {
     color: #233554;
     text-shadow: none;
   }
-  .day #home.open .serial i {
+  :root[data-theme="light"] #home.open .serial i {
     background: #21375388;
   }
-  .day #home.open .serial b:first-child {
+  :root[data-theme="light"] #home.open .serial b:first-child {
     background: #213753;
   }
 }

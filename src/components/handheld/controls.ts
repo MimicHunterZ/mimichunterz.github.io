@@ -64,7 +64,7 @@ export function mountHandheld(
 	});
 	let selected = -1;
 	let opened = false;
-	let daylight = Number(document.body.classList.contains("day"));
+	let daylight = Number(document.documentElement.dataset.theme === "light");
 	function makeScreen() {
 		const canvas = document.createElement("canvas"),
 			land = document.createElement("canvas");
@@ -642,9 +642,8 @@ export function mountHandheld(
 		lcd.draw(count % 48);
 		dirty = true;
 	}
-	el("#skymode").addEventListener("click", () => {
-		lightTarget = Number(document.body.classList.contains("day"));
-		remember();
+	document.addEventListener("themechange", () => {
+		lightTarget = Number(document.documentElement.dataset.theme === "light");
 		wake();
 	});
 	light();
@@ -662,7 +661,6 @@ export function mountHandheld(
 				...history.state,
 				handheld: {
 					url: posts[selected]?.url,
-					day: document.body.classList.contains("day"),
 					opened,
 				},
 			},
@@ -676,7 +674,7 @@ export function mountHandheld(
 			event.altKey ||
 			event.isComposing ||
 			!(event.target instanceof Element) ||
-			event.target.closest("input,textarea,[contenteditable]")
+			event.target.closest("input,textarea,[contenteditable],#theme-picker")
 		)
 			return;
 		if (event.key === "Escape") {

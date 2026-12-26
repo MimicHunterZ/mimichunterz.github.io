@@ -1,9 +1,10 @@
 ---
 import { projectUrl } from "../../lib/projects";
+import ArticleToc from "../../components/ArticleToc.astro";
 import Back from "../../components/Back.astro";
 import Site from "../../layouts/Site.astro";
 import { loadVault, sections, type Note } from "../../lib/vault";
-import { renderMarkdown } from "../../lib/markdown";
+import { type Heading, renderMarkdown } from "../../lib/markdown";
 import "../../styles/reader.css";
 import "katex/dist/katex.min.css";
 
@@ -11,6 +12,7 @@ type Neighbour = Pick<Note, "url" | "title">;
 interface Props {
   note: Note;
   html: string;
+  toc: Heading[];
   newer?: Neighbour;
   older?: Neighbour;
 }
@@ -19,12 +21,13 @@ export async function getStaticPaths() {
   const link = (n?: Note) => n && { url: n.url, title: n.title };
   const paths = [];
   for (const [i, note] of notes.entries()) {
-    const html = await renderMarkdown(note, resolve);
+    const { html, toc } = await renderMarkdown(note, resolve);
     paths.push({
       params: { slug: note.slug },
       props: {
         note,
         html,
+        toc,
         newer: link(notes[i - 1]),
         older: link(notes[i + 1]),
       },
@@ -32,7 +35,7 @@ export async function getStaticPaths() {
   }
   return paths;
 }
-const { note, html, older, newer } = Astro.props;
+const { note, html, toc, older, newer } = Astro.props;
 function tagUrl(tag: string) {
   const project = note.projectTags.includes(tag) ? projectUrl(tag) : undefined;
   return project ?? `/archive/?tag=${encodeURIComponent(tag)}`;
@@ -51,7 +54,7 @@ function tagUrl(tag: string) {
           </svg>
         </a>
       </div>
-      <div data-pagefind-body>
+      <div data-pagefind-body class="rd-content">
         <header>
           <div class="rd-meta">
             <time datetime={note.date}>{note.date.replaceAll("-", ".")}</time>
@@ -62,6 +65,7 @@ function tagUrl(tag: string) {
           </div>
           <h1 data-pagefind-meta="title">{note.title}</h1>
         </header>
+        {toc.length > 0 && <ArticleToc headings={toc} />}
         <div class="rd-body" set:html={html} />
       </div>
       <div class="rd-end" aria-hidden="true">
@@ -86,14 +90,34 @@ function tagUrl(tag: string) {
     </article>
   </div>
   <script>
-    if (document.querySelector(".rd-body pre.mermaid")) {
+    const diagrams = Array.from(
+      document.querySelectorAll<HTMLElement>(".rd-body pre.mermaid"),
+      (node) => ({ node, source: node.textContent ?? "" }),
+    );
+    if (diagrams.length) {
       const { default: mermaid } = await import("mermaid");
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: "strict",
-        theme: "neutral",
+      async function draw() {
+        const theme = document.documentElement.dataset.theme;
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "strict",
+          theme: theme === "dark" ? "dark" : "neutral",
+        });
+        for (const [index, { node, source }] of diagrams.entries()) {
+          const { svg } = await mermaid.render(`journal-diagram-${index}`, source);
+          node.innerHTML = svg;
+        }
+      }
+      let rendering = draw();
+      document.addEventListener("themechange", () => {
+        rendering = rendering.then(draw, draw);
       });
-      await mermaid.run({ querySelector: ".rd-body pre.mermaid" });
     }
   </script>
 </Site>
+
+<style>
+  .rd-content {
+    position: relative;
+  }
+</style>

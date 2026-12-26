@@ -26,8 +26,31 @@ function vault(t: TestContext, body: string) {
 	return renderMarkdown(note, resolve);
 }
 
+test("目录沿用正文的标题锚点，保留同名标题，排除嵌入笔记的章节", async (t) => {
+	const { toc, html } = await vault(
+		t,
+		[
+			"# 起点",
+			"## 标题 `A`",
+			"### **详情**",
+			"![[链接 范例#标题 A]]",
+			"## 标题 A",
+			"###### [[链接 范例|来源]]",
+		].join("\n\n"),
+	);
+	assert.deepEqual(toc, [
+		{ id: "起点", level: 1, title: "起点" },
+		{ id: "标题-a", level: 2, title: "标题 A" },
+		{ id: "详情", level: 3, title: "详情" },
+		{ id: "标题-a-1", level: 2, title: "标题 A" },
+		{ id: "链接-范例来源", level: 6, title: "来源" },
+	]);
+	for (const { level, id } of toc)
+		assert.ok(html.includes(`<h${level} id="${id}">`));
+});
+
 test("普通链接和双链使用同一文章地址，嵌入章节仅包含当前章节和子章节", async (t) => {
-	const html = await vault(
+	const { html, toc } = await vault(
 		t,
 		`[[链接 范例#标题 A|跳转]] 和 [来源](../知识库/链接%20范例.md)
 
@@ -45,10 +68,11 @@ test("普通链接和双链使用同一文章地址，嵌入章节仅包含当�
 	assert.match(html, /width="400" height="250"/);
 	assert.equal(html.match(/src="\/attachments\/plot\.svg"/g)?.length, 3);
 	assert.doesNotMatch(html, /<p><section/);
+	assert.deepEqual(toc, []);
 });
 
 test("高亮、提示框和多行注释在正文内生效，代码内容保持原样", async (t) => {
-	const html = await vault(
+	const { html } = await vault(
 		t,
 		[
 			"> [!tip]- 题目",

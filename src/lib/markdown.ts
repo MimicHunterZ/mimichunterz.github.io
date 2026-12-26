@@ -29,7 +29,8 @@ const headings = unified().use(rehypeSlug);
 const html = unified()
 	.use(rehypeKatex)
 	.use(rehypeShiki, {
-		theme: "github-dark",
+		themes: { light: "github-light", dark: "github-dark" },
+		defaultColor: false,
 		langs: [],
 		lazy: true,
 		addLanguageClass: true,
@@ -261,10 +262,22 @@ function expand(
 	return tree;
 }
 
-export async function renderMarkdown(
-	note: Note,
-	resolve: Resolve,
-): Promise<string> {
+export interface Heading {
+	id: string;
+	level: number;
+	title: string;
+}
+
+export async function renderMarkdown(note: Note, resolve: Resolve) {
 	const tree = expand(note, resolve, [], "", "");
-	return html.stringify(await html.run(tree));
+	const toc: Heading[] = [];
+	visit(tree, "element", (node, _, parent) => {
+		if (!/^h[1-6]$/.test(node.tagName)) return;
+		if (parent?.type === "element" && parent.properties.dataFootnotes) return;
+		const { id } = node.properties;
+		const title = elementText(node).trim();
+		if (typeof id === "string" && id && title)
+			toc.push({ id, level: Number(node.tagName[1]), title });
+	});
+	return { html: html.stringify(await html.run(tree)), toc };
 }
