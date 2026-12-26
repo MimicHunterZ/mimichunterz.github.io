@@ -21,6 +21,12 @@
 .pj-script header {
   margin-bottom: 24px;
 }
+.pj-script p {
+  text-wrap: pretty;
+}
+.pj-script p + p {
+  margin-top: 0.85em;
+}
 .pj-script .pj-actions {
   margin-top: 28px;
 }

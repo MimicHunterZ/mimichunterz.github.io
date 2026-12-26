@@ -5,7 +5,8 @@ export const mobileUse = {
 	url: "/projects/mobileuse/",
 	cover: "/projects/mobileuse.webp",
 	github: "https://github.com/MimicHunterZ/MobileUse",
-	description: "让编程 Agent 从界面定位源码，在应用内执行代码、检查状态。",
+	description:
+		"为 Coding Agent 打造的移动应用运行态调试工具。从界面追溯源码，在应用内检查状态，通过实际操作验证修改。",
 };
 
 export const projects = [mobileUse];

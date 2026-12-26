@@ -38,7 +38,15 @@ const articles = loadVault().articlesForProject(project.repo);
           <h1>{project.repo}</h1>
           <div class="pj-platforms">{project.platforms}</div>
         </header>
-        <p>{project.description}</p>
+        <p>
+          MobileUse 让 Coding Agent 直接调试运行中的移动应用。接入 Debug SDK
+          后，Agent
+          可以通过命令行读取真实的组件树，从屏幕上的控件追溯到创建它的代码。
+        </p>
+        <p>
+          Agent 可以在应用内执行 Kotlin、Swift 或 Dart
+          代码，直接检查对象状态，省去反复加日志、重新编译的步骤。点击或滑动后，还能根据界面变化验证操作结果。
+        </p>
         <div class="pj-actions">
           <a
             class="pj-primary"
