@@ -18,14 +18,12 @@
 .pj-actions,
 .pj-actions a,
 .pj-serial,
-.pj-toc,
-.pj-hint {
+.pj-toc {
   display: flex;
   align-items: center;
 }
 .pj-top,
-.pj-heading,
-.pj-hint {
+.pj-heading {
   justify-content: space-between;
 }
 .pj-top,
@@ -221,6 +219,7 @@
   width: 100%;
   height: 72%;
   object-fit: cover;
+  object-position: center 64%;
 }
 .pj-caption {
   height: 28%;
@@ -298,7 +297,7 @@
   font-size: 16px;
   line-height: 1.95;
   color: #494942;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .pj-info p {
   margin: 25px 0 30px;

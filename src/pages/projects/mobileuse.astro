@@ -7,33 +7,6 @@ import "../../styles/projects.css";
 import "../../styles/mobileuse.css";
 
 const articles = loadVault().articlesForProject(project.repo);
-const controls = [
-  {
-    label: "邮箱地址",
-    style: "pj-field",
-    ref: "@8",
-    line: 34,
-    type: "TextField",
-    code: "value = email",
-  },
-  {
-    label: "登录",
-    style: "pj-login",
-    ref: "@12",
-    line: 48,
-    type: "Button",
-    code: "onClick = onLogin",
-  },
-  {
-    label: "忘记密码？",
-    style: "pj-text",
-    ref: "@16",
-    line: 61,
-    type: "TextButton",
-    code: "onClick = reset",
-  },
-];
-const selected = controls[1];
 ---
 
 <Site title={project.repo} description={project.description}>
@@ -65,15 +38,7 @@ const selected = controls[1];
           <h1>{project.repo}</h1>
           <div class="pj-platforms">{project.platforms}</div>
         </header>
-        <p>
-          MobileUse 是给编程 Agent 用的移动应用调试工具。在调试版应用中接入
-          SDK 后，Agent 可以通过命令行读取界面组件树，直接在应用里执行
-          Kotlin、Swift 或 Dart 代码。
-        </p>
-        <p>
-          点击「登录」后还停在原页，是哪一步出了问题？Agent
-          可以从按钮找到对应的源码，检查表单校验结果。如果是邮箱格式有误，就修正输入，重新登录，确认页面是否跳转。
-        </p>
+        <p>{project.description}</p>
         <div class="pj-actions">
           <a
             class="pj-primary"
@@ -92,59 +57,14 @@ const selected = controls[1];
           </a>
         </div>
       </div>
-      <figure class="pj-demo">
-        <div class="pj-box">
-          <div class="pj-simulator">
-            <div class="pj-phone">
-              <span class="pj-island"></span>
-              <div
-                class="pj-phone-screen"
-                role="group"
-                aria-label="选择要定位的控件"
-              >
-                <div class="pj-user" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" class="icon">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2" />
-                  </svg>
-                </div>
-                <strong>欢迎回来</strong>
-                {controls.map((item) => (
-                  <button
-                    class={item.style}
-                    aria-pressed={item === selected}
-                    data-ref={item.ref}
-                    data-file={`LoginScreen.kt:${item.line}`}
-                    data-type={item.type}
-                    data-code={item.code}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div class="pj-terminal" aria-live="polite" aria-atomic="true">
-              <div>
-                <i></i>
-                <i></i>
-                <i></i>
-                <span>mobileuse</span>
-              </div>
-              <pre><b>$</b> mobileuse find <em id="pj-find">'{selected.label}'</em>
-<span id="pj-result">{selected.ref}  {selected.type}</span>
-
-<b>$</b> mobileuse locate <span id="pj-ref">{selected.ref}</span></pre>
-              <code id="pj-file">LoginScreen.kt:{selected.line}</code>
-              <span id="pj-snip">
-                {selected.type}({selected.code})
-              </span>
-            </div>
-          </div>
-        </div>
-        <figcaption class="pj-hint">
-          <span>点选示例界面里的控件，查看对应的命令和源码位置。</span>
-        </figcaption>
-      </figure>
+      <img
+        class="pj-cover"
+        src={project.cover}
+        width="1402"
+        height="1122"
+        alt="戴护目镜的小猫在层层展开的手机里探查发光的电路"
+        fetchpriority="high"
+      />
     </div>
     {articles.length > 0 && (
       <section
@@ -172,20 +92,4 @@ const selected = controls[1];
 <script>
   const replay = document.querySelector<HTMLButtonElement>("button[data-boot]");
   if (replay) replay.hidden = false;
-  const controls = document.querySelectorAll<HTMLButtonElement>(
-    ".pj-phone [data-ref]",
-  );
-  for (const button of controls) {
-    button.onclick = () => {
-      for (const control of controls)
-        control.setAttribute("aria-pressed", String(button === control));
-      document.getElementById("pj-find")!.textContent =
-        `'${button.textContent?.trim()}'`;
-      const { ref, type, code } = button.dataset;
-      document.getElementById("pj-result")!.textContent = `${ref}  ${type}`;
-      document.getElementById("pj-ref")!.textContent = ref!;
-      document.getElementById("pj-file")!.textContent = button.dataset.file!;
-      document.getElementById("pj-snip")!.textContent = `${type}(${code})`;
-    };
-  }
 </script>
