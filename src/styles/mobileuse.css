@@ -1,16 +1,3 @@
-.pj-id {
-  gap: 16px;
-}
-.pj-id img {
-  border-radius: 7px;
-  object-fit: cover;
-  image-rendering: pixelated;
-}
-.pj-id h1 {
-  font-size: 26px;
-  letter-spacing: -0.045em;
-  line-height: 1.3;
-}
 .pj-toc {
   gap: 24px;
 }
@@ -24,28 +11,31 @@
 }
 .pj-exhibit {
   display: grid;
-  grid-template-columns: 0.87fr 1.28fr;
+  grid-template-columns: 4fr 5fr;
+  gap: 5.5%;
   align-items: center;
-  gap: 6%;
-  padding-top: clamp(32px, 6vh, 70px);
+  margin-top: clamp(24px, 4vh, 52px);
+  padding-top: clamp(32px, 6.2vh, 82px);
+  border-top: 1px solid var(--rule);
 }
 .pj-script {
-  padding-bottom: 30px;
+  padding-bottom: 20px;
 }
-.pj-script h2 {
-  font: 700 clamp(34px, 3.7vw, 51px)/1.35 var(--serif);
-  letter-spacing: -0.05em;
-  margin: 21px 0;
+.pj-script header {
+  margin-bottom: 24px;
+}
+.pj-script p + p {
+  margin-top: 14px;
 }
 .pj-script .pj-actions {
-  margin-top: 28px;
+  margin-top: 26px;
 }
 .pj-demo {
   min-width: 0;
 }
 .pj-box {
   width: 100%;
-  height: clamp(350px, 47vh, 465px);
+  height: clamp(390px, 48vh, 465px);
   position: relative;
   border-radius: 18px;
   display: grid;
@@ -53,7 +43,7 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 100%, #c2cbe7, transparent 78%), #d5e3fa;
+    radial-gradient(ellipse at 12% 0%, #f1f3ff, transparent 75%), #d7e1f5;
   container-type: inline-size;
 }
 .pj-box:after {
@@ -67,13 +57,7 @@
 .pj-hint {
   color: var(--dim);
   font-size: 13px;
-  gap: 10px;
-  margin-top: 13px;
-}
-.pj-hint small {
-  font: 11px var(--code);
-  white-space: nowrap;
-  letter-spacing: 0.06em;
+  margin-top: 14px;
 }
 .pj-simulator {
   position: relative;
@@ -85,10 +69,10 @@
   align-items: center;
 }
 .pj-phone {
-  width: 35%;
+  width: 34%;
   height: 88%;
   max-height: 348px;
-  margin-left: 9%;
+  margin-left: 4.8%;
   box-shadow:
     0 0 0 1px #1e2439,
     0 0 0 3px #666b81,
@@ -113,23 +97,30 @@
   height: 100%;
   border-radius: 4.9cqw;
   background: #fff;
-  overflow: hidden;
+  justify-content: center;
   display: flex;
   align-items: center;
   flex-direction: column;
   font-size: clamp(11px, 2.4cqw, 14px);
   color: #27324e;
 }
-.pj-phone-screen img {
-  width: 100%;
-  height: 38%;
-  object-fit: cover;
-  image-rendering: pixelated;
+.pj-user {
+  display: grid;
+  place-items: center;
+  background: #e8edff;
+  color: #465cdf;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-top: 4%;
+}
+.pj-user .icon {
+  width: 57%;
+  height: 57%;
 }
 .pj-phone-screen strong {
-  font-size: 1.35em;
-  align-self: start;
-  margin: 9% 10% 7%;
+  font-size: 1.32em;
+  margin: 5% 0 12%;
 }
 .pj-phone-screen button {
   position: relative;
@@ -165,12 +156,22 @@
   box-shadow: 0 0 0 1px #fff;
   border-radius: 8px;
 }
+.pj-phone-screen button[aria-pressed="true"]:before {
+  content: "";
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 50%;
+  width: calc(5.9cqw + 14% + 1px);
+  height: 2px;
+  background: #ff6e2c;
+  box-shadow: 0 0 0 1px #fffa;
+}
 .pj-terminal {
   background: linear-gradient(142deg, #252a42, #181b2e);
   color: #f1f4ff;
-  width: 49%;
-  margin-left: -2%;
-  padding: 3.5%;
+  width: 51%;
+  margin-left: 6%;
+  padding: 3%;
   border-radius: 12px;
   box-shadow:
     2px 12px 30px #13183847,
@@ -178,7 +179,8 @@
   position: relative;
   z-index: 2;
   font: clamp(10px, 2.36cqw, 13.5px)/1.8 var(--code);
-  transform: translateY(12%);
+  transform: translateY(11%);
+  overflow-wrap: anywhere;
 }
 .pj-terminal > div {
   display: flex;
@@ -223,121 +225,35 @@
   font: inherit;
   font-weight: 650;
   color: #ffbb79;
-  margin-top: 14px;
+  margin-top: 1px;
 }
 .pj-terminal > span {
   font-size: 0.94em;
   color: #c7cbed;
 }
-#changes {
-  margin-top: clamp(40px, 7vh, 80px);
-  scroll-margin: 45px;
+.pj-reading {
+  margin-top: clamp(46px, 8vh, 82px);
+  scroll-margin: 44px;
 }
-#changes header {
-  justify-content: space-between;
-  padding-bottom: 21px;
+.pj-reading h2 {
+  padding-bottom: 20px;
   border-bottom: 1px solid #777367;
+  font: 700 31px/1.4 var(--serif);
 }
-#changes h2 {
-  font: 700 33px/1.32 var(--serif);
-  letter-spacing: -0.03em;
-}
-#changes h3 {
-  margin: 30px 0 0;
-  color: var(--dim);
-  font-size: 14px;
-  font-weight: 500;
-}
-#changes .pj-reading a {
+.pj-reading a {
   display: grid;
   grid-template-columns: 20% 1fr auto;
-  gap: 0;
   align-items: center;
+  gap: 12px;
   padding: 23px 0;
   border-bottom: 1px solid var(--rule);
 }
-#changes .pj-reading strong {
-  font-size: 20px;
-  font-weight: 630;
-  letter-spacing: -0.015em;
-  overflow-wrap: anywhere;
-}
-#changes details {
-  border-bottom: 1px solid var(--rule);
-}
-#changes summary {
-  display: grid;
-  grid-template-columns: 20% 1fr auto;
-  align-items: center;
-  padding: 25px 0;
-  cursor: pointer;
-  list-style: none;
-}
-#changes summary::-webkit-details-marker {
-  display: none;
-}
-#changes time {
-  font: 13px/1.5 var(--code);
+.pj-reading time {
   color: var(--dim);
-}
-#changes summary strong {
-  font-size: 20px;
-  font-weight: 630;
-  letter-spacing: -0.015em;
-}
-#changes summary span {
-  position: relative;
-  width: 17px;
-  height: 17px;
-  display: grid;
-  place-items: center;
-  color: #686b68;
-}
-#changes summary span:before,
-#changes summary span:after {
-  position: absolute;
-  content: "";
-  width: 15px;
-  height: 1.5px;
-  background: currentColor;
-}
-#changes summary span:after {
-  transform: rotate(90deg);
-  transition: transform 0.26s;
-}
-#changes details[open] summary span:after {
-  transform: rotate(0deg);
-}
-#changes summary:hover strong,
-#changes details[open] summary span {
-  color: var(--accent);
-}
-.pj-entry {
-  padding: 0 9% 28px 20%;
-  margin-top: -11px;
-}
-.pj-entry p {
-  color: #54534d;
-}
-.pj-entry a {
-  display: inline-flex;
-  gap: 7px;
-  color: #716e65;
-  font-size: 13px;
-  margin-top: 12px;
-}
-.pj-entry code {
   font: 13px var(--code);
 }
-
-#changes footer {
-  justify-content: space-between;
-  margin: 30px 0;
-  font-size: 14px;
-  color: #68675f;
-}
-
-.pj-terminal {
+.pj-reading strong {
+  font-size: 19px;
   overflow-wrap: anywhere;
 }
 @media (max-width: 940px) {
@@ -348,8 +264,8 @@
   .pj-box {
     height: min(42vw, 360px);
   }
-  .pj-script h2 {
-    font-size: 33px;
+  .pj-script p {
+    font-size: 15px;
   }
 }
 @media (max-width: 760px) {
@@ -361,12 +277,14 @@
   .pj-script {
     padding: 0;
   }
-  .pj-script h2 {
-    margin: 12px 0;
-    font-size: clamp(23px, 6.65vw, 33px);
+  .pj-script header {
+    margin-bottom: 16px;
   }
-  .pj-script h2 br {
-    display: none;
+  .pj-script p + p {
+    margin-top: 10px;
+  }
+  .pj-exhibit {
+    margin-top: 14px;
   }
   .pj-script .pj-actions {
     margin-top: 16px;
@@ -376,71 +294,44 @@
   }
   .pj-phone {
     max-height: min(66cqw, 320px);
-    margin-left: 5%;
-    width: 37%;
+    margin-left: 3.5%;
+    width: 35%;
   }
   .pj-terminal {
-    width: 56%;
-    padding: 3%;
-    font-size: clamp(10px, 2.8cqw, 13px);
+    width: 53%;
+    padding: 2.5%;
+    font-size: clamp(10px, 2.75cqw, 13px);
   }
   .pj-hint {
     font-size: 12px;
-    gap: 4px;
   }
-  .pj-hint small {
-    font-size: 10px;
-  }
-  .pj-loaded {
-    flex-direction: column;
-    align-items: start;
-    gap: 12px;
-    margin-top: 14px;
-    padding-bottom: 10px;
-  }
-  .pj-id h1 {
-    font-size: 23px;
-  }
-  .pj-id img {
-    width: 72px;
-    height: 52px;
+  .pj-top,
+  .pj-toc {
+    font-size: 13px;
   }
   .pj-toc {
-    width: 100%;
-    justify-content: space-between;
-    font-size: 13px;
+    gap: 12px;
   }
   .pj-platforms {
     font-size: 12px;
   }
-  #changes {
-    margin-top: 26px;
+  .pj-reading {
+    margin-top: 36px;
   }
-  #changes header {
+  .pj-reading h2 {
+    font-size: 25px;
     padding-bottom: 14px;
   }
-  #changes h2 {
-    font-size: 26px;
-  }
-  #changes .pj-reading a,
-  #changes summary {
+  .pj-reading a {
     grid-template-columns: 1fr auto;
-    gap: 7px 18px;
-    padding: 20px 0;
+    gap: 6px;
+    padding: 18px 0;
   }
-  #changes time {
-    grid-column: 1 / -1;
+  .pj-reading time {
+    grid-column: 1/-1;
     font-size: 12px;
   }
-  #changes .pj-reading strong,
-  #changes summary strong {
+  .pj-reading strong {
     font-size: 17px;
-  }
-  .pj-entry {
-    padding: 0 0 20px;
-    margin: 0;
-  }
-  #changes footer {
-    font-size: 12px;
   }
 }

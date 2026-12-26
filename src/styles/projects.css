@@ -18,24 +18,18 @@
 .pj-actions,
 .pj-actions a,
 .pj-serial,
-.pj-loaded,
-.pj-id,
 .pj-toc,
-.pj-log footer,
 .pj-hint {
   display: flex;
   align-items: center;
 }
 .pj-top,
 .pj-heading,
-.pj-loaded,
-.pj-log footer,
 .pj-hint {
   justify-content: space-between;
 }
 .pj-top,
-.pj-toc,
-.pj-log footer {
+.pj-toc {
   font-size: 14px;
   color: var(--dim);
 }
@@ -52,12 +46,10 @@
   height: 17px;
 }
 .pj a:not(.pj-primary):hover,
-.pj-toc button:hover,
-.pj-log summary:hover strong {
+.pj-toc button:hover {
   color: var(--accent);
 }
-.pj-heading,
-.pj-loaded {
+.pj-heading {
   margin-top: clamp(20px, 3vh, 38px);
   padding-bottom: 22px;
   border-bottom: 1px solid var(--rule);
@@ -227,7 +219,6 @@
 .pj-sticker img {
   display: block;
   width: 100%;
-  image-rendering: pixelated;
   height: 72%;
   object-fit: cover;
 }
@@ -290,13 +281,14 @@
   height: 1px;
   background: currentColor;
 }
-.pj-info h2 {
+.pj-info h2,
+.pj-script h1 {
   font:
     780 clamp(48px, 5.4vw, 74px)/1.1 -apple-system,
     BlinkMacSystemFont,
     sans-serif;
   margin: 15px 0 10px -0.05em;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.05em;
 }
 .pj-platforms {
   color: var(--dim);
@@ -360,7 +352,8 @@
     width: min(100%, 420px);
     margin-inline: auto;
   }
-  .pj-info h2 {
+  .pj-info h2,
+  .pj-script h1 {
     font-size: 45px;
     margin: 8px 0;
   }

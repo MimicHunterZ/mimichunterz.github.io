@@ -7,53 +7,30 @@ import "../../styles/projects.css";
 import "../../styles/mobileuse.css";
 
 const articles = loadVault().articlesForProject(project.repo);
-const changes = [
-  {
-    date: "2026-12-26",
-    title: "等异步代码执行完，再看结果",
-    body: "有些界面要等下一帧才会更新。现在可以在应用里执行一段 Dart 代码，等这一帧绘制完再读取状态。Kotlin 的挂起函数和 Swift 的 await 也可以直接用。",
-    commit: "7c02c5bce182ec584aced7ee6203163b30d98aa2",
-  },
-  {
-    date: "2026-12-24",
-    title: "在同一份界面快照里查找控件",
-    body: "登录页上，标题和按钮可能都叫“登录”。脚本可以读一次界面，在同一份快照里按文字和控件类型筛选，确认只剩一个按钮，再用它的引用去定位源码。",
-    commit: "76662ad393ad04ce671753f4593157a6f32debbf",
-  },
-  {
-    date: "2026-12-20",
-    title: "点完按钮，界面变了什么？",
-    body: "点击发出去以后，应用可能切换了页面，也可能只弹出一行错误提示。MobileUse 会再读一次界面，把发生变化的控件列在操作结果里。",
-    commit: "f8093ee2e11c72002b50fc836f3ee8c043ed36f6",
-  },
-  {
-    date: "2026-12-19",
-    title: "从 Flutter 控件找到创建它的代码",
-    body: "一个按钮常常包在好几层组件里。采集界面时，MobileUse 会记录 Widget 和上层组件的创建位置。选中按钮后，就能沿着这些位置找到业务代码。",
-    commit: "e78ad3e0341a0b1074a8a9aaa2f40990fa9618e0",
-  },
-];
 const controls = [
   {
     label: "邮箱地址",
     style: "pj-field",
     ref: "@8",
     line: 34,
-    code: "TextField(value = email, …)",
+    type: "TextField",
+    code: "value = email",
   },
   {
     label: "登录",
     style: "pj-login",
     ref: "@12",
     line: 48,
-    code: "Button(onClick = onLogin)",
+    type: "Button",
+    code: "onClick = onLogin",
   },
   {
     label: "忘记密码？",
     style: "pj-text",
     ref: "@16",
     line: 61,
-    code: "TextButton(onClick = reset)",
+    type: "TextButton",
+    code: "onClick = reset",
   },
 ];
 const selected = controls[1];
@@ -68,24 +45,6 @@ const selected = controls[1];
         </svg>{" "}
         返回卡带架
       </a>
-      <a href={project.github + "/releases"} target="_blank" rel="noreferrer">
-        发布版本 <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <header class="pj-loaded">
-      <div class="pj-id">
-        <img
-          id="boot-source"
-          src={project.cover}
-          alt=""
-          width="80"
-          height="56"
-        />
-        <div>
-          <h1>{project.repo}</h1>
-          <div class="pj-platforms">{project.platforms}</div>
-        </div>
-      </div>
       <nav class="pj-toc" aria-label="项目导航">
         <button data-boot hidden>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -93,24 +52,27 @@ const selected = controls[1];
           </svg>
           重播启动
         </button>
-        <a href="#changes">开发记录 ↓</a>
+        {articles.length > 0 && <a href="#articles">相关文章 ↓</a>}
       </nav>
-    </header>
+    </div>
     <div class="pj-exhibit">
       <div class="pj-script">
-        <div class="pj-serial">
-          {project.serial}
-          <i></i>移动调试
-        </div>
-        <h2>
-          这个按钮，
-          <br />
-          写在哪一行？
-        </h2>
+        <header>
+          <div class="pj-serial">
+            {project.serial}
+            <i></i>移动应用调试
+          </div>
+          <h1>{project.repo}</h1>
+          <div class="pj-platforms">{project.platforms}</div>
+        </header>
         <p>
-          在运行中的应用里找到“登录”按钮，拿到它的引用，再让 MobileUse
-          查出创建这个按钮的文件和行号。改完代码，Agent
-          还能回到应用里点击按钮，检查界面变化。
+          MobileUse 是给编程 Agent 用的移动应用调试工具。在调试版应用中接入
+          SDK 后，Agent 可以通过命令行读取界面组件树，直接在应用里执行
+          Kotlin、Swift 或 Dart 代码。
+        </p>
+        <p>
+          点击「登录」后还停在原页，是哪一步出了问题？Agent
+          可以从按钮找到对应的源码，检查表单校验结果。如果是邮箱格式有误，就修正输入，重新登录，确认页面是否跳转。
         </p>
         <div class="pj-actions">
           <a
@@ -140,7 +102,12 @@ const selected = controls[1];
                 role="group"
                 aria-label="选择要定位的控件"
               >
-                <img src={project.cover} alt="" />
+                <div class="pj-user" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="icon">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2" />
+                  </svg>
+                </div>
                 <strong>欢迎回来</strong>
                 {controls.map((item) => (
                   <button
@@ -148,6 +115,7 @@ const selected = controls[1];
                     aria-pressed={item === selected}
                     data-ref={item.ref}
                     data-file={`LoginScreen.kt:${item.line}`}
+                    data-type={item.type}
                     data-code={item.code}
                   >
                     {item.label}
@@ -163,69 +131,41 @@ const selected = controls[1];
                 <span>mobileuse</span>
               </div>
               <pre><b>$</b> mobileuse find <em id="pj-find">'{selected.label}'</em>
+<span id="pj-result">{selected.ref}  {selected.type}</span>
+
 <b>$</b> mobileuse locate <span id="pj-ref">{selected.ref}</span></pre>
               <code id="pj-file">LoginScreen.kt:{selected.line}</code>
-              <span id="pj-snip">{selected.code}</span>
+              <span id="pj-snip">
+                {selected.type}({selected.code})
+              </span>
             </div>
           </div>
         </div>
         <figcaption class="pj-hint">
-          <span>点击手机里的控件，查看对应的源码位置。</span>
-          <small>交互示例</small>
+          <span>点选示例界面里的控件，查看对应的命令和源码位置。</span>
         </figcaption>
       </figure>
     </div>
-    <section id="changes" class="pj-log" aria-labelledby="changes-heading">
-      <header>
-        <h2 id="changes-heading">开发记录</h2>
-      </header>
-      {articles.length > 0 && (
-        <section class="pj-reading">
-          <h3>相关文章</h3>
-          {articles.map((article) => (
-            <a href={article.url}>
-              <time datetime={article.date}>
-                {article.date.replaceAll("-", ".")}
-              </time>
-              <strong>{article.title}</strong>
-              <svg class="icon" aria-hidden="true">
-                <use href="#forward" />
-              </svg>
-            </a>
-          ))}
-        </section>
-      )}
-      <h3>GitHub 提交</h3>
-      {changes.map((entry, i) => (
-        <details open={i === 0}>
-          <summary>
-            <time datetime={entry.date}>{entry.date.replaceAll("-", ".")}</time>
-            <strong>{entry.title}</strong>
-            <span aria-hidden="true"></span>
-          </summary>
-          <div class="pj-entry">
-            <p>{entry.body}</p>
-            <a
-              href={`${project.github}/commit/${entry.commit}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              查看提交 <code>{entry.commit.slice(0, 7)}</code> ↗
-            </a>
-          </div>
-        </details>
-      ))}
-      <footer>
-        <a href="/projects/">← 返回卡带架</a>
-        <a
-          href={project.github + "/commits/main/"}
-          target="_blank"
-          rel="noreferrer"
-        >
-          全部提交 ↗
-        </a>
-      </footer>
-    </section>
+    {articles.length > 0 && (
+      <section
+        id="articles"
+        class="pj-reading"
+        aria-labelledby="articles-title"
+      >
+        <h2 id="articles-title">相关文章</h2>
+        {articles.map((article) => (
+          <a href={article.url}>
+            <time datetime={article.date}>
+              {article.date.replaceAll("-", ".")}
+            </time>
+            <strong>{article.title}</strong>
+            <svg class="icon" aria-hidden="true">
+              <use href="#forward" />
+            </svg>
+          </a>
+        ))}
+      </section>
+    )}
     <ProjectBoot />
   </article>
 </Site>
@@ -241,9 +181,11 @@ const selected = controls[1];
         control.setAttribute("aria-pressed", String(button === control));
       document.getElementById("pj-find")!.textContent =
         `'${button.textContent?.trim()}'`;
-      document.getElementById("pj-ref")!.textContent = button.dataset.ref!;
+      const { ref, type, code } = button.dataset;
+      document.getElementById("pj-result")!.textContent = `${ref}  ${type}`;
+      document.getElementById("pj-ref")!.textContent = ref!;
       document.getElementById("pj-file")!.textContent = button.dataset.file!;
-      document.getElementById("pj-snip")!.textContent = button.dataset.code!;
+      document.getElementById("pj-snip")!.textContent = `${type}(${code})`;
     };
   }
 </script>

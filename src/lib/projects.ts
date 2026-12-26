@@ -3,10 +3,10 @@ export const mobileUse = {
 	serial: "MH–01",
 	platforms: "Android · iOS 模拟器 · Flutter",
 	url: "/projects/mobileuse/",
-	cover: "/projects/mobileuse.svg",
+	cover: "/projects/mobileuse.webp",
 	github: "https://github.com/MimicHunterZ/MobileUse",
 	description:
-		"让编程 Agent 在运行中的应用里找到控件，定位到对应的源码，再回到界面验证修改。",
+		"给编程 Agent 用的移动应用调试工具。它能从屏幕上的控件追到源码，也能直接在运行中的应用里执行代码，检查对象的状态。",
 };
 
 export const projects = [mobileUse];
