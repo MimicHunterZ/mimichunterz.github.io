@@ -42,7 +42,8 @@ function tagUrl(tag: string) {
 }
 ---
 
-<Site title={note.title} description={note.brief || note.title}>
+<Site article title={note.title} description={note.brief || note.title}>
+  <div class="reading-sky" aria-hidden="true"></div>
   <div class="reader">
     <article class="rd-page">
       <div class="rd-top">
@@ -104,7 +105,10 @@ function tagUrl(tag: string) {
           theme: theme === "dark" ? "dark" : "neutral",
         });
         for (const [index, { node, source }] of diagrams.entries()) {
-          const { svg } = await mermaid.render(`journal-diagram-${index}`, source);
+          const { svg } = await mermaid.render(
+            `journal-diagram-${index}`,
+            source,
+          );
           node.innerHTML = svg;
         }
       }
@@ -117,6 +121,55 @@ function tagUrl(tag: string) {
 </Site>
 
 <style>
+  :global(body.article) {
+    --paper: light-dark(#f6f7f5, #10172b);
+    --ink: light-dark(#182943, #e5e8f3);
+  }
+  .reading-sky {
+    --sky-top: min(0px, 130px - 9vw);
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    pointer-events: none;
+    height: min(31vw, 440px);
+    image-rendering: pixelated;
+    mask-image:
+      linear-gradient(black 132px, transparent 300px),
+      radial-gradient(ellipse 52% 210px at 6% 151px, black 35%, transparent);
+    background: #10172b url("../../assets/reader-night.webp") center
+      var(--sky-top) / 100% auto no-repeat;
+  }
+  .reading-sky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f6f7f5 url("../../assets/reader-day.webp") center
+      var(--sky-top) / 100% auto no-repeat;
+    transition: opacity 0.45s ease-in-out;
+  }
+  :global(:root[data-theme="dark"]) .reading-sky::before {
+    opacity: 0;
+  }
+  @media (max-width: 1159px) {
+    .reading-sky {
+      mask-image: linear-gradient(black 7vw, #0005 14vw, transparent 26vw);
+    }
+  }
+  @media (max-width: 740px) {
+    .reading-sky {
+      --sky-top: min(0px, 86px - 21.35vw);
+      height: min(63vw, 280px);
+      mask-image: linear-gradient(black 82px, #0009 122px, transparent 220px);
+      background-image: url("../../assets/reader-night-mobile.webp");
+    }
+    .reading-sky::before {
+      background-image: url("../../assets/reader-day-mobile.webp");
+    }
+  }
+  .reader {
+    --label: light-dark(#415773, #bdc9e6);
+    --rule: light-dark(#25375028, #cfddff2b);
+  }
   .rd-content {
     position: relative;
   }

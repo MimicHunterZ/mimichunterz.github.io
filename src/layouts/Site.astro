@@ -6,12 +6,16 @@ interface Props {
   title?: string;
   description?: string;
   home?: boolean;
+  article?: boolean;
 }
 const {
   title,
   description = "MimicHunterZ 的 Android、Flutter 开发笔记与生活记录。",
   home = false,
+  article = false,
 } = Astro.props;
+const light = home ? "#63bceb" : article ? "#86cbf4" : "#f7f6f0";
+const dark = home ? "#101637" : article ? "#090f2f" : "#171b24";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -25,9 +29,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     />
     <meta
       name="theme-color"
-      content={home ? "#101637" : "#f7f6f0"}
-      data-light={home ? "#63bceb" : "#f7f6f0"}
-      data-dark={home ? "#101637" : "#171b24"}
+      content={home ? dark : light}
+      data-light={light}
+      data-dark={dark}
     />
     <script is:inline set:html={theme}></script>
     <title>{title ? title+' · MimicHunterZ' : 'Pocket Journal · MimicHunterZ'}</title>
@@ -35,7 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/cat.svg" />
   </head>
-  <body>
+  <body class:list={{ article }}>
     <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <symbol id="magnify" viewBox="0 0 24 24">
