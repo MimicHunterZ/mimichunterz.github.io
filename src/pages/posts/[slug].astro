@@ -1,4 +1,5 @@
 ---
+import { projectUrl } from "../../lib/projects";
 import Back from "../../components/Back.astro";
 import Site from "../../layouts/Site.astro";
 import { loadVault, sections, type Note } from "../../lib/vault";
@@ -32,6 +33,10 @@ export async function getStaticPaths() {
   return paths;
 }
 const { note, html, older, newer } = Astro.props;
+function tagUrl(tag: string) {
+  const project = note.projectTags.includes(tag) ? projectUrl(tag) : undefined;
+  return project ?? `/archive/?tag=${encodeURIComponent(tag)}`;
+}
 ---
 
 <Site title={note.title} description={note.brief || note.title}>
@@ -52,7 +57,7 @@ const { note, html, older, newer } = Astro.props;
             <time datetime={note.date}>{note.date.replaceAll("-", ".")}</time>
             {note.folder && <span>{note.folder}</span>}
             {note.tags.map((tag) => (
-              <a href={`/archive/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+              <a href={tagUrl(tag)}>#{tag}</a>
             ))}
           </div>
           <h1 data-pagefind-meta="title">{note.title}</h1>

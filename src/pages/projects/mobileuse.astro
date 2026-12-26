@@ -1,0 +1,249 @@
+---
+import Site from "../../layouts/Site.astro";
+import ProjectBoot from "../../components/ProjectBoot.astro";
+import { mobileUse as project } from "../../lib/projects";
+import { loadVault } from "../../lib/vault";
+import "../../styles/projects.css";
+import "../../styles/mobileuse.css";
+
+const articles = loadVault().articlesForProject(project.repo);
+const changes = [
+  {
+    date: "2026-12-26",
+    title: "等异步代码执行完，再看结果",
+    body: "有些界面要等下一帧才会更新。现在可以在应用里执行一段 Dart 代码，等这一帧绘制完再读取状态。Kotlin 的挂起函数和 Swift 的 await 也可以直接用。",
+    commit: "7c02c5bce182ec584aced7ee6203163b30d98aa2",
+  },
+  {
+    date: "2026-12-24",
+    title: "在同一份界面快照里查找控件",
+    body: "登录页上，标题和按钮可能都叫“登录”。脚本可以读一次界面，在同一份快照里按文字和控件类型筛选，确认只剩一个按钮，再用它的引用去定位源码。",
+    commit: "76662ad393ad04ce671753f4593157a6f32debbf",
+  },
+  {
+    date: "2026-12-20",
+    title: "点完按钮，界面变了什么？",
+    body: "点击发出去以后，应用可能切换了页面，也可能只弹出一行错误提示。MobileUse 会再读一次界面，把发生变化的控件列在操作结果里。",
+    commit: "f8093ee2e11c72002b50fc836f3ee8c043ed36f6",
+  },
+  {
+    date: "2026-12-19",
+    title: "从 Flutter 控件找到创建它的代码",
+    body: "一个按钮常常包在好几层组件里。采集界面时，MobileUse 会记录 Widget 和上层组件的创建位置。选中按钮后，就能沿着这些位置找到业务代码。",
+    commit: "e78ad3e0341a0b1074a8a9aaa2f40990fa9618e0",
+  },
+];
+const controls = [
+  {
+    label: "邮箱地址",
+    style: "pj-field",
+    ref: "@8",
+    line: 34,
+    code: "TextField(value = email, …)",
+  },
+  {
+    label: "登录",
+    style: "pj-login",
+    ref: "@12",
+    line: 48,
+    code: "Button(onClick = onLogin)",
+  },
+  {
+    label: "忘记密码？",
+    style: "pj-text",
+    ref: "@16",
+    line: 61,
+    code: "TextButton(onClick = reset)",
+  },
+];
+const selected = controls[1];
+---
+
+<Site title={project.repo} description={project.description}>
+  <article class="pj">
+    <div class="pj-top">
+      <a class="rd-back" href="/projects/">
+        <svg class="icon" aria-hidden="true">
+          <use href="#forward" />
+        </svg>{" "}
+        返回卡带架
+      </a>
+      <a href={project.github + "/releases"} target="_blank" rel="noreferrer">
+        发布版本 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <header class="pj-loaded">
+      <div class="pj-id">
+        <img
+          id="boot-source"
+          src={project.cover}
+          alt=""
+          width="80"
+          height="56"
+        />
+        <div>
+          <h1>{project.repo}</h1>
+          <div class="pj-platforms">{project.platforms}</div>
+        </div>
+      </div>
+      <nav class="pj-toc" aria-label="项目导航">
+        <button data-boot hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 10a8 8 0 1 1 1.6 7M5 4v6h6" />
+          </svg>
+          重播启动
+        </button>
+        <a href="#changes">开发记录 ↓</a>
+      </nav>
+    </header>
+    <div class="pj-exhibit">
+      <div class="pj-script">
+        <div class="pj-serial">
+          {project.serial}
+          <i></i>移动调试
+        </div>
+        <h2>
+          这个按钮，
+          <br />
+          写在哪一行？
+        </h2>
+        <p>
+          在运行中的应用里找到“登录”按钮，拿到它的引用，再让 MobileUse
+          查出创建这个按钮的文件和行号。改完代码，Agent
+          还能回到应用里点击按钮，检查界面变化。
+        </p>
+        <div class="pj-actions">
+          <a
+            class="pj-primary"
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={project.github + "/blob/main/README.zh-CN.md"}
+            target="_blank"
+            rel="noreferrer"
+          >
+            使用说明 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <figure class="pj-demo">
+        <div class="pj-box">
+          <div class="pj-simulator">
+            <div class="pj-phone">
+              <span class="pj-island"></span>
+              <div
+                class="pj-phone-screen"
+                role="group"
+                aria-label="选择要定位的控件"
+              >
+                <img src={project.cover} alt="" />
+                <strong>欢迎回来</strong>
+                {controls.map((item) => (
+                  <button
+                    class={item.style}
+                    aria-pressed={item === selected}
+                    data-ref={item.ref}
+                    data-file={`LoginScreen.kt:${item.line}`}
+                    data-code={item.code}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div class="pj-terminal" aria-live="polite" aria-atomic="true">
+              <div>
+                <i></i>
+                <i></i>
+                <i></i>
+                <span>mobileuse</span>
+              </div>
+              <pre><b>$</b> mobileuse find <em id="pj-find">'{selected.label}'</em>
+<b>$</b> mobileuse locate <span id="pj-ref">{selected.ref}</span></pre>
+              <code id="pj-file">LoginScreen.kt:{selected.line}</code>
+              <span id="pj-snip">{selected.code}</span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="pj-hint">
+          <span>点击手机里的控件，查看对应的源码位置。</span>
+          <small>交互示例</small>
+        </figcaption>
+      </figure>
+    </div>
+    <section id="changes" class="pj-log" aria-labelledby="changes-heading">
+      <header>
+        <h2 id="changes-heading">开发记录</h2>
+      </header>
+      {articles.length > 0 && (
+        <section class="pj-reading">
+          <h3>相关文章</h3>
+          {articles.map((article) => (
+            <a href={article.url}>
+              <time datetime={article.date}>
+                {article.date.replaceAll("-", ".")}
+              </time>
+              <strong>{article.title}</strong>
+              <svg class="icon" aria-hidden="true">
+                <use href="#forward" />
+              </svg>
+            </a>
+          ))}
+        </section>
+      )}
+      <h3>GitHub 提交</h3>
+      {changes.map((entry, i) => (
+        <details open={i === 0}>
+          <summary>
+            <time datetime={entry.date}>{entry.date.replaceAll("-", ".")}</time>
+            <strong>{entry.title}</strong>
+            <span aria-hidden="true"></span>
+          </summary>
+          <div class="pj-entry">
+            <p>{entry.body}</p>
+            <a
+              href={`${project.github}/commit/${entry.commit}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              查看提交 <code>{entry.commit.slice(0, 7)}</code> ↗
+            </a>
+          </div>
+        </details>
+      ))}
+      <footer>
+        <a href="/projects/">← 返回卡带架</a>
+        <a
+          href={project.github + "/commits/main/"}
+          target="_blank"
+          rel="noreferrer"
+        >
+          全部提交 ↗
+        </a>
+      </footer>
+    </section>
+    <ProjectBoot />
+  </article>
+</Site>
+<script>
+  const replay = document.querySelector<HTMLButtonElement>("button[data-boot]");
+  if (replay) replay.hidden = false;
+  const controls = document.querySelectorAll<HTMLButtonElement>(
+    ".pj-phone [data-ref]",
+  );
+  for (const button of controls) {
+    button.onclick = () => {
+      for (const control of controls)
+        control.setAttribute("aria-pressed", String(button === control));
+      document.getElementById("pj-find")!.textContent =
+        `'${button.textContent?.trim()}'`;
+      document.getElementById("pj-ref")!.textContent = button.dataset.ref!;
+      document.getElementById("pj-file")!.textContent = button.dataset.file!;
+      document.getElementById("pj-snip")!.textContent = button.dataset.code!;
+    };
+  }
+</script>

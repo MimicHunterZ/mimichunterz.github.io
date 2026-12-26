@@ -1,0 +1,75 @@
+---
+import Back from "./Back.astro";
+import ProjectBoot from "./ProjectBoot.astro";
+import { projects } from "../lib/projects";
+import "../styles/projects.css";
+---
+
+<div class="pj">
+  <div class="pj-top">
+    <Back />
+    <a
+      href="https://github.com/MimicHunterZ?tab=repositories"
+      target="_blank"
+      rel="noreferrer"
+    >
+      全部仓库 <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <header class="pj-heading">
+    <h1>开源项目</h1>
+    <span>项目卡带</span>
+  </header>
+  {projects.map((project) => (
+    <section class="pj-feature">
+      <a
+        class="pj-slot"
+        href={project.url}
+        aria-label={`插入 ${project.repo} 卡带`}
+        data-boot
+      >
+        <span class="pj-cart" aria-hidden="true">
+          <span class="pj-mould">
+            <b>Pocket</b> Journal
+          </span>
+          <span class="pj-sticker">
+            <img src={project.cover} width="320" height="160" alt="" />
+            <span class="pj-caption">
+              <b>{project.repo}</b>
+              <span>{project.serial}</span>
+            </span>
+          </span>
+          <span class="pj-tip"></span>
+          <span class="pj-contacts"></span>
+        </span>
+      </a>
+      <div class="pj-info">
+        <div class="pj-serial">
+          {project.serial}
+          <i></i>移动调试
+        </div>
+        <h2>{project.repo}</h2>
+        <div class="pj-platforms">{project.platforms}</div>
+        <p>{project.description}</p>
+        <div class="pj-actions">
+          <a class="pj-primary" href={project.url} data-boot>
+            <svg
+              viewBox="0 0 16 16"
+              width="13"
+              height="13"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M3 1.2a.7.7 0 0 1 1-.62L15 7.4a.7.7 0 0 1 0 1.2L4 15.42a.7.7 0 0 1-1-.62Z" />
+            </svg>{" "}
+            插入卡带
+          </a>
+          <a href={project.github} target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  ))}
+  <ProjectBoot />
+</div>

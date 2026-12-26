@@ -1,0 +1,597 @@
+---
+import { mobileUse } from "../lib/projects";
+---
+
+<dialog id="project-boot" aria-label={`${mobileUse.repo} 掌机启动动画`}>
+  <div class="stage" aria-hidden="true">
+    <div class="rig">
+      <div class="cartridge">
+        <b>Pocket Journal</b>
+        <div>
+          <img src={mobileUse.cover} alt="" />
+          <strong>
+            {mobileUse.repo} <small>{mobileUse.serial}</small>
+          </strong>
+        </div>
+        <i></i>
+      </div>
+      <div class="console">
+        <div class="slot"></div>
+        {[...Array(10)].map((_, i) => (
+          <div
+            class="shell"
+            style={`transform:translateZ(-${(i + 1) * 0.014}em)`}
+          ></div>
+        ))}
+        <div class="face">
+          <div class="brand">
+            <b>▲　M I M I C</b>
+            <span>
+              {mobileUse.serial} <i></i>
+            </span>
+          </div>
+          <div class="screen">
+            <div class="lcd">
+              <img src={mobileUse.cover} alt="" />
+              <strong>
+                {mobileUse.repo} <small>BOOT</small>
+              </strong>
+              <i></i>
+            </div>
+          </div>
+          <div class="pad">
+            <svg viewBox="0 0 100 100">
+              <path
+                d="M35 6q0-4 4-4h22q4 0 4 4v29h29q4 0 4 4v22q0 4-4 4H65v29q0 4-4 4H39q-4 0-4-4V65H6q-4 0-4-4V39q0-4 4-4h29Z"
+                fill="#393b3b"
+                stroke="#51524d"
+              />
+              <path
+                fill="#cecebe"
+                d="M50 9l6 8H44Zm0 82l-6-8h12ZM9 50l8-6v12Zm82 0-8 6V44Z"
+              />
+              <circle cx="50" cy="50" r="8" fill="#262a29" stroke="#484945" />
+            </svg>
+          </div>
+          <div class="wheel"></div>
+          <div class="key">
+            <svg class="icon" viewBox="0 0 24 24">
+              <use href="#dice" />
+            </svg>
+          </div>
+          <div class="switch">
+            <svg class="icon" viewBox="0 0 24 24">
+              <use href="#layers" />
+            </svg>
+          </div>
+          <div class="speaker"></div>
+          <div class="mark">
+            FIELD NOTES
+            <br />
+            MIMICHUNTERZ
+          </div>
+          {[5, 95].map((top) =>
+            [7, 93].map((left) => (
+              <i class="screw" style={`top:${top}%;left:${left}%`}></i>
+            )),
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" autofocus>
+    跳过{" "}
+    <svg class="icon" aria-hidden="true">
+      <use href="#forward" />
+    </svg>
+  </button>
+</dialog>
+<script>
+  function mountBoot(boot: HTMLDialogElement) {
+    const stage = boot.querySelector<HTMLElement>(".stage")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let destination = "";
+    function finish() {
+      if (!boot.open) return;
+      if (destination) location.assign(destination);
+      else boot.close();
+    }
+    boot.querySelector("button")!.onclick = finish;
+    stage.onanimationend = (event) => {
+      if (event.target === stage) finish();
+    };
+    boot.onkeydown = (event) => {
+      if (event.key === "Escape" || event.key === "/") event.stopPropagation();
+    };
+    window.addEventListener("pagehide", () => boot.close());
+    for (const trigger of document.querySelectorAll<HTMLElement>(
+      "[data-boot]",
+    )) {
+      trigger.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.altKey ||
+          event.shiftKey
+        )
+          return;
+        destination = trigger instanceof HTMLAnchorElement ? trigger.href : "";
+        if (destination && reduced.matches) return;
+        event.preventDefault();
+        const card = document
+          .querySelector(".pj-cart")
+          ?.getBoundingClientRect();
+        boot.showModal();
+        if (!card) return;
+        const size = parseFloat(getComputedStyle(stage).fontSize);
+        stage.style.setProperty(
+          "--x",
+          card.left + card.width / 2 - boot.clientWidth / 2 + "px",
+        );
+        stage.style.setProperty(
+          "--y",
+          card.top + card.height / 2 - boot.clientHeight / 2 + "px",
+        );
+        stage.style.setProperty("--k", String(card.width / (size * 0.54)));
+      });
+    }
+  }
+  const boot = document.querySelector<HTMLDialogElement>("#project-boot");
+  if (boot) mountBoot(boot);
+</script>
+
+<style>
+  :global(body:has(#project-boot[open])) {
+    overflow: hidden;
+  }
+  dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: clip;
+    background: transparent;
+    color: #272a34;
+    --time: 3.25s;
+  }
+  dialog::backdrop {
+    background: transparent;
+  }
+  dialog[open]::before,
+  dialog[open]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(#505f801b 1px, transparent 1px) center / 19px 19px,
+      radial-gradient(ellipse at 44% 35%, #fffdf7 15%, transparent 75%),
+      linear-gradient(132deg, #f8f5ee, #d5def1);
+    animation: appear var(--time) both;
+    pointer-events: none;
+  }
+  dialog[open]::after {
+    background: var(--paper);
+    animation: veil var(--time) both;
+  }
+  button {
+    position: absolute;
+    top: max(12px, 3vh, env(safe-area-inset-top));
+    right: 5%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  button:hover {
+    color: var(--orange);
+  }
+  button .icon {
+    width: 16px;
+  }
+  .stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    perspective: 4.5em;
+    font-size: min(60vw, 40svh, 392px);
+    animation: appear var(--time) both;
+  }
+  .rig,
+  .console {
+    width: 1em;
+    height: 1.34em;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .rig {
+    animation: camera var(--time) both;
+  }
+  .console {
+    animation: rise var(--time) both;
+  }
+  .cartridge {
+    position: absolute;
+    top: 0.4em;
+    left: 0.23em;
+    width: 0.54em;
+    height: 0.54em;
+    border-radius: 5%;
+    background: linear-gradient(125deg, #f4efe2, #dcd8c8);
+    box-shadow:
+      inset 1px 2px 3px white,
+      0 0 0 1px #ada999,
+      0 0.012em #928f84,
+      0 0.049em 0.065em -0.02em #1e1a2c55;
+    animation: insert var(--time) both;
+  }
+  .cartridge b {
+    position: absolute;
+    inset: 4% 0 auto;
+    text-align: center;
+    font:
+      900 italic 0.034em/1.8 Arial,
+      sans-serif;
+    border-block: 1px solid #c8c3b480;
+    color: #a6a08e;
+    text-shadow: 0 1px white;
+  }
+  .cartridge > div {
+    position: absolute;
+    inset: 21% 8% 20%;
+    border-radius: 5%;
+    overflow: hidden;
+    background: #f8f4df;
+    box-shadow: 0 0 0 2px #18100528;
+  }
+  img {
+    width: 100%;
+    display: block;
+    image-rendering: pixelated;
+  }
+  strong {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font:
+      900 0.044em/1.8 Arial,
+      sans-serif;
+    padding: 0 6%;
+  }
+  small {
+    font: 700 0.5em/1 var(--mono);
+  }
+  .cartridge img {
+    border-bottom: 0.005em solid var(--orange);
+  }
+  .cartridge i {
+    position: absolute;
+    inset: auto 15% 0;
+    height: 6%;
+    border: 2px solid #353536;
+    border-bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      #deb05d 0 0.009em,
+      #27272b 0.009em 0.018em
+    );
+  }
+  .slot {
+    position: absolute;
+    inset: 0.003em 20% auto;
+    height: 0.5em;
+    transform: translateZ(-0.24em);
+    background: #3a393c;
+    border: 0.014em solid #b1ae9f;
+    border-radius: 0.02em;
+  }
+  .shell,
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.093em;
+    background: linear-gradient(140deg, #cbc8be, #a19e94 70%, #8e8d84);
+  }
+  .shell:nth-child(7) {
+    background: #79786e;
+  }
+  .shell:nth-last-child(2) {
+    box-shadow: 0.05em 0.09em 0.12em #2a2b4533;
+  }
+  .face {
+    background: linear-gradient(135deg, #f4f2e8, #e4e2d7 65%, #d6d4c9);
+    box-shadow:
+      inset 0.006em 0.008em 0.014em white,
+      inset -0.01em -0.014em 0.02em #b1b1a67a,
+      0 0.007em 0.008em #58554650,
+      0.045em 0.09em 0.13em -0.035em #1c203758;
+  }
+  .face > div,
+  .screw {
+    position: absolute;
+  }
+  .screw {
+    width: 0.034em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(33deg);
+    background:
+      linear-gradient(#424545, #424545) center / 65% 11% no-repeat,
+      linear-gradient(#424545, #424545) center / 11% 65% no-repeat,
+      linear-gradient(100deg, #dddcd4, #a3a59e);
+    box-shadow:
+      0 0 0 1px #878a83,
+      inset 1px 0 1px white,
+      0 0 0 0.009em #0001;
+  }
+  .brand {
+    inset: 3.6% 15% auto 12%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 800 0.033em/1 var(--mono);
+  }
+  .brand b::first-letter {
+    color: var(--orange);
+  }
+  .brand i {
+    display: inline-block;
+    width: 0.7em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff6125;
+    box-shadow:
+      0 0 0 0.17em #79766d,
+      0 0 0.8em #ff8833;
+  }
+  .screen {
+    inset: 8.3% 6% 44.8%;
+    overflow: hidden;
+    background: #161c2a;
+    border-radius: 0.037em;
+    border: 0.023em solid #26292b;
+    box-shadow:
+      0 0 0 0.009em #bdbcb1,
+      0 1px 0 0.012em #fff9;
+  }
+  .screen:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(133deg, #ffffff1f 12%, #ffffff09 44%, transparent 44%),
+      repeating-linear-gradient(transparent 0 2px, #090d261c 2px 3px);
+    box-shadow: inset 0 0 0.03em #11152999;
+  }
+  .lcd {
+    height: 100%;
+    color: #fff9ec;
+    background: #161c2a;
+    animation: power var(--time) both;
+  }
+  .lcd strong {
+    font-size: 0.067em;
+    line-height: 1.77;
+    padding: 0 5%;
+  }
+  .lcd small {
+    color: #ffac76;
+  }
+  .lcd i {
+    display: block;
+    width: 90%;
+    height: 0.017em;
+    margin: 0 auto;
+    background: linear-gradient(#ff995a, #ff995a) no-repeat #35394c;
+    mask: repeating-linear-gradient(
+      90deg,
+      black 0 2.5%,
+      transparent 2.5% 3.3333%
+    );
+    animation: progress var(--time) both;
+  }
+  .pad,
+  .wheel,
+  .key,
+  .switch {
+    transform: translate(-50%, -50%);
+    top: 73.6%;
+    border-radius: 50%;
+    background: #1b1e20;
+    box-shadow:
+      0 0 0 0.009em #a1a198,
+      inset 0 0.005em 0.01em #141510,
+      0.006em 0.015em 0.025em #27231755;
+    display: grid;
+    place-items: center;
+  }
+  .pad {
+    left: 22.5%;
+    width: 0.304em;
+    aspect-ratio: 1;
+  }
+  .pad svg {
+    width: 96%;
+    filter: drop-shadow(0 0.008em 0.004em #000a);
+  }
+  .wheel {
+    left: 50%;
+    width: 0.164em;
+    height: 0.134em;
+    border-radius: 0.01em;
+    border: 0.011em solid #222523;
+    background:
+      linear-gradient(#0009, #fff5 35%, transparent 72%, #000a),
+      repeating-linear-gradient(#787c79 0 0.005em, #c0c4be 0.005em 0.012em);
+  }
+  .key {
+    left: 78%;
+    width: 0.212em;
+    aspect-ratio: 1;
+    border: 0.01em solid #2a2421;
+    color: #fff4db;
+    background: linear-gradient(135deg, #ff8444, #ff5409 47%, #f74a0c);
+    box-shadow:
+      0 0 0 0.01em #b6b4ab,
+      inset 0 0.006em 0.008em #ffcc8d,
+      inset 0 -0.012em 0 #af390e,
+      0.006em 0.015em 0.025em #27231755;
+  }
+  .key .icon {
+    width: 53%;
+    height: 53%;
+  }
+  .switch {
+    top: 90%;
+    left: 50%;
+    width: 0.2em;
+    height: 0.079em;
+    border-radius: 2em;
+    color: white;
+  }
+  .switch .icon {
+    width: 0.069em;
+    height: 0.069em;
+  }
+  .speaker {
+    top: 88%;
+    left: 71%;
+    height: 5.4%;
+    width: 16%;
+    transform: skewX(14deg);
+    background: repeating-linear-gradient(
+      90deg,
+      #343435 0 0.012em,
+      transparent 0.012em 0.027em
+    );
+  }
+  .mark {
+    left: 11%;
+    top: 88%;
+    font: 700 0.026em/1.25 var(--mono);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    7%,
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes veil {
+    0%,
+    90% {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(115vh);
+    }
+    21%,
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes camera {
+    from {
+      transform: translateY(0) rotateZ(0deg) rotateY(0deg) rotateX(0deg)
+        scale(1);
+    }
+    22%,
+    36% {
+      transform: translateY(0.29em) rotateZ(7deg) rotateY(-18deg)
+        rotateX(-23deg) scale(1);
+    }
+    39% {
+      transform: translateY(0.32em) rotateZ(6deg) rotateY(-18deg)
+        rotateX(-23deg) scale(1);
+    }
+    62% {
+      transform: translateY(0.1em) rotateZ(0deg) rotateY(0deg) rotateX(0deg)
+        scale(1.12);
+    }
+    84% {
+      transform: translateY(0.345em) rotateZ(0deg) rotateY(0deg) rotateX(0deg)
+        scale(1.38);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.65);
+    }
+    to {
+      transform: translateY(1.23em) rotateZ(0deg) rotateY(0deg) rotateX(0deg)
+        scale(5);
+    }
+  }
+  @keyframes insert {
+    from {
+      transform: translate3d(var(--x, 0px), var(--y, -24vh), 0) rotate(-5deg)
+        scale(var(--k, 1.35));
+    }
+    22% {
+      transform: translate3d(0, -1.025em, -0.18em) rotate(0deg) scale(1);
+    }
+    29% {
+      transform: translate3d(0, -0.95em, -0.18em) rotate(0deg) scale(1);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.7);
+    }
+    39% {
+      transform: translate3d(0, -0.44em, -0.18em) rotate(0deg) scale(1);
+    }
+    43%,
+    to {
+      transform: translate3d(0, -0.45em, -0.18em) rotate(0deg) scale(1);
+    }
+  }
+  @keyframes power {
+    0%,
+    39% {
+      clip-path: inset(50% 0);
+      filter: brightness(2);
+    }
+    47%,
+    to {
+      clip-path: inset(0);
+      filter: brightness(1);
+    }
+  }
+  @keyframes progress {
+    0%,
+    47% {
+      background-size: 0 100%;
+    }
+    78%,
+    to {
+      background-size: 100% 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rig,
+    .console,
+    .lcd,
+    .lcd i {
+      animation: none;
+    }
+    .cartridge {
+      display: none;
+    }
+    .stage {
+      animation-duration: 1.6s;
+    }
+    dialog[open]::after {
+      animation: none;
+      opacity: 0;
+    }
+  }
+</style>

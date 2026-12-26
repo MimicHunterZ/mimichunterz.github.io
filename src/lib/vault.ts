@@ -19,6 +19,7 @@ export interface Note {
 	section: Section;
 	folder: string;
 	tags: string[];
+	projectTags: string[];
 	body: string;
 }
 export function splitNote(source: string) {
@@ -101,11 +102,11 @@ function noteInfo(path: string, source: string, filename: string) {
 		prose.replace(/`[^`]*`/g, "").matchAll(/(?:^|\s)#([\p{L}\p{N}_/-]+)/gu),
 		(m) => m[1],
 	);
-	const tags = [
-		...new Set(
-			[...list(meta.tags, "tags"), ...inline].map((t) => t.replace(/^#/, "")),
-		),
-	];
+	const properties = list(meta.tags, "tags").map((tag) =>
+		tag.replace(/^#/, ""),
+	);
+	const tags = [...new Set([...properties, ...inline])];
+	const projectTags = properties.filter((tag) => tag.startsWith("项目/"));
 	const brief =
 		field(meta.description, "description") ||
 		prose
@@ -127,6 +128,7 @@ function noteInfo(path: string, source: string, filename: string) {
 		section,
 		folder: folders.join("/"),
 		tags,
+		projectTags,
 		brief,
 	};
 	return { note, aliases: list(meta.aliases, "aliases") };
@@ -223,5 +225,11 @@ export function loadVault(root = join(process.cwd(), "content")) {
 			`${from} → ${target}：${choices ? "名称重复，请使用完整路径" : "公开库中未找到链接或附件"}`,
 		);
 	}
-	return { notes, resolve, attachments };
+	function articlesForProject(repository: string) {
+		const target = key(`项目/${repository}`);
+		return notes.filter((note) =>
+			note.projectTags.some((tag) => key(tag) === target),
+		);
+	}
+	return { notes, resolve, attachments, articlesForProject };
 }

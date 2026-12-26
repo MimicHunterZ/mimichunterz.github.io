@@ -1,4 +1,5 @@
 ---
+import ProjectShelf from "../components/ProjectShelf.astro";
 import Back from "../components/Back.astro";
 import Site from "../layouts/Site.astro";
 import { loadVault, sections, type Section } from "../lib/vault";
@@ -10,6 +11,7 @@ export function getStaticPaths() {
   }));
 }
 const section = Astro.params.section as Section | "archive" | "search";
+const shelf = section === "projects";
 const search = section === "search";
 const title = search
   ? "搜索文章"
@@ -25,81 +27,86 @@ const labels = [
 ---
 
 <Site title={title}>
-  <div class="reader">
-    <section class="rd-list">
-      <div class="rd-top">
-        <Back />
-        {section !== "archive" && (
-          <a href="/archive/">
-            全部文章{" "}
-            <svg class="icon">
-              <use href="#forward" />
-            </svg>
-          </a>
+  {shelf && <ProjectShelf />}
+  {(!shelf || notes.length > 0) && (
+    <div class="reader">
+      <section class="rd-list">
+        {!shelf && (
+          <div class="rd-top">
+            <Back />
+            {section !== "archive" && (
+              <a href="/archive/">
+                全部文章{" "}
+                <svg class="icon">
+                  <use href="#forward" />
+                </svg>
+              </a>
+            )}
+          </div>
         )}
-      </div>
-      <header>
-        <h1>{title}</h1>
-        <span class="rd-count" aria-live="polite">
-          {notes.length} 篇
-        </span>
-      </header>
-      {section === "archive" && (
-        <nav aria-label="栏目" class="folders">
-          {Object.entries(sections).map(([id, name]) => (
-            <a href={`/${id}/`}>{name}</a>
-          ))}
-        </nav>
-      )}
-      {search && (
-        <form role="search">
-          <input
-            type="search"
-            name="q"
-            aria-label="搜索文章"
-            class="rd-find"
-            placeholder="搜索标题、标签和正文"
-            autocomplete="off"
-          />
-        </form>
-      )}
-      {labels.length > 0 && (
-        <div class="rd-tags" role="group" aria-label="筛选标签">
-          <button data-filter="" aria-pressed="true">
-            全部
-          </button>
-          {labels.map((label) => (
-            <button data-filter={label} aria-pressed="false">
-              {label}
+        <header>
+          {shelf ? <h2>栏目文章</h2> : <h1>{title}</h1>}
+          <span class="rd-count" aria-live="polite">
+            {notes.length} 篇
+          </span>
+        </header>
+        {section === "archive" && (
+          <nav aria-label="栏目" class="folders">
+            {Object.entries(sections).map(([id, name]) => (
+              <a href={`/${id}/`}>{name}</a>
+            ))}
+          </nav>
+        )}
+        {search && (
+          <form role="search">
+            <input
+              type="search"
+              name="q"
+              aria-label="搜索文章"
+              class="rd-find"
+              placeholder="搜索标题、标签和正文"
+              autocomplete="off"
+            />
+          </form>
+        )}
+        {labels.length > 0 && (
+          <div class="rd-tags" role="group" aria-label="筛选标签">
+            <button data-filter="" aria-pressed="true">
+              全部
             </button>
+            {labels.map((label) => (
+              <button data-filter={label} aria-pressed="false">
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+        <div class="rd-results">
+          {notes.map((n) => (
+            <a
+              class="rd-row"
+              href={n.url}
+              data-labels={JSON.stringify([n.folder, ...n.tags])}
+              data-body={search && import.meta.env.DEV ? n.body : undefined}
+            >
+              <time datetime={n.date}>{n.date.replaceAll("-", ".")}</time>
+              <span>
+                <strong>{n.title}</strong>
+                {n.brief && <span>{n.brief}</span>}
+              </span>
+              <small>{n.tags[0] || sections[n.section]}</small>
+              <svg class="icon" aria-hidden="true">
+                <use href="#forward" />
+              </svg>
+            </a>
           ))}
         </div>
-      )}
-      <div class="rd-results">
-        {notes.map((n) => (
-          <a
-            class="rd-row"
-            href={n.url}
-            data-labels={JSON.stringify([n.folder, ...n.tags])}
-            data-body={search && import.meta.env.DEV ? n.body : undefined}
-          >
-            <time datetime={n.date}>{n.date.replaceAll("-", ".")}</time>
-            <span>
-              <strong>{n.title}</strong>
-              {n.brief && <span>{n.brief}</span>}
-            </span>
-            <small>{n.tags[0] || sections[n.section]}</small>
-            <svg class="icon" aria-hidden="true">
-              <use href="#forward" />
-            </svg>
-          </a>
-        ))}
-      </div>
-      <p class="rd-blank" hidden={notes.length > 0}>
-        {notes.length ? "没有匹配的文章。" : "还没有发布文章。"}
-      </p>
-    </section>
-  </div>
+        <p class="rd-blank" hidden={notes.length > 0}>
+          {notes.length ? "没有匹配的文章。" : "还没有发布文章。"}
+        </p>
+      </section>
+    </div>
+  )}
   <script>
     import "../lib/search.ts";
   </script>

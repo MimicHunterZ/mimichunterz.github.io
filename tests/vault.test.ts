@@ -61,6 +61,49 @@ test("文件名、目录、标签和别名来自同一份笔记，草稿属性�
 	);
 });
 
+test("项目标签跨目录关联文章，按日期倒序排列，同一篇可关联多个项目且不重复", (t) => {
+	const root = workspace(t);
+	mkdirSync(join(root, "技术研究"));
+	mkdirSync(join(root, "知识库"));
+	writeFileSync(
+		join(root, "技术研究/调试.md"),
+		"---\ndate: 2026-12-01\ntags: 项目/mobileuse\n---\n调试笔记",
+	);
+	const body = "界面笔记。\n\n#开发";
+	writeFileSync(
+		join(root, "知识库/界面.md"),
+		`---\ndate: 2026-12-02\ntags: [UI, 项目/MobileUse, 项目/mobileuse, "#项目/PocketMind"]\n---\n${body}`,
+	);
+	const vault = loadVault(root);
+	const articles = vault.articlesForProject("MobileUse");
+	assert.deepEqual(
+		articles.map((a) => a.title),
+		["界面", "调试"],
+	);
+	assert.deepEqual(vault.articlesForProject("PocketMind"), [articles[0]]);
+	assert.equal(articles[0].body, body);
+	assert.ok(articles[0].tags.includes("UI"));
+	assert.ok(articles[0].tags.includes("开发"));
+});
+
+test("正文标签、目录名和相似仓库名不会产生项目关联", (t) => {
+	const root = workspace(t);
+	mkdirSync(join(root, "开源项目/MobileUse"), { recursive: true });
+	writeFileSync(join(root, "开源项目/MobileUse/记录.md"), "普通笔记");
+	writeFileSync(join(root, "正文.md"), "#项目/MobileUse");
+	writeFileSync(
+		join(root, "工具.md"),
+		"---\ntags: [项目/MobileUseDemo, MobileUse]\n---\n",
+	);
+	const vault = loadVault(root);
+	assert.deepEqual(vault.articlesForProject("MobileUse"), []);
+	assert.ok(
+		vault.notes
+			.find((n) => n.title === "正文")
+			?.tags.includes("项目/MobileUse"),
+	);
+});
+
 test("对重复网址、缺失附件和跨库的符号链接给出文件名", async (t) => {
 	const root = workspace(t);
 	writeFileSync(join(root, "A.md"), "![[missing.png]]");
