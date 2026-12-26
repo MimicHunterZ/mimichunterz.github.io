@@ -1,0 +1,33 @@
+---
+import Site from "../layouts/Site.astro";
+import Back from "../components/Back.astro";
+import "../styles/reader.css";
+---
+
+<Site title="关于我">
+  <div class="reader">
+    <article class="rd-page">
+      <div class="rd-top">
+        <Back />
+      </div>
+      <header>
+        <h1>你好，我是 MimicHunterZ。</h1>
+      </header>
+      <div class="rd-body">
+        <p>
+          我做 Android 和 Flutter 开发，在这里写技术笔记，也记一些生活里的小事。
+        </p>
+        <p>
+          首页的掌机可以拖动、翻面和拆开。试着点一下处理器，会打开
+          <a href="/tech/">技术研究</a>。主板连着
+          <a href="/projects/">开源项目</a>，电池对应
+          <a href="/life/">生活记录</a>。
+        </p>
+      </div>
+      <div class="rd-sign">
+        <a href="/archive/">全部文章 →</a>
+        <a href="https://github.com/MimicHunterZ">GitHub ↗</a>
+      </div>
+    </article>
+  </div>
+</Site>

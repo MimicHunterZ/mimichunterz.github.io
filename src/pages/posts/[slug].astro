@@ -1,0 +1,94 @@
+---
+import Back from "../../components/Back.astro";
+import Site from "../../layouts/Site.astro";
+import { loadVault, sections, type Note } from "../../lib/vault";
+import { renderMarkdown } from "../../lib/markdown";
+import "../../styles/reader.css";
+import "katex/dist/katex.min.css";
+
+type Neighbour = Pick<Note, "url" | "title">;
+interface Props {
+  note: Note;
+  html: string;
+  newer?: Neighbour;
+  older?: Neighbour;
+}
+export async function getStaticPaths() {
+  const { notes, resolve } = loadVault();
+  const link = (n?: Note) => n && { url: n.url, title: n.title };
+  const paths = [];
+  for (const [i, note] of notes.entries()) {
+    const html = await renderMarkdown(note, resolve);
+    paths.push({
+      params: { slug: note.slug },
+      props: {
+        note,
+        html,
+        newer: link(notes[i - 1]),
+        older: link(notes[i + 1]),
+      },
+    });
+  }
+  return paths;
+}
+const { note, html, older, newer } = Astro.props;
+---
+
+<Site title={note.title} description={note.brief || note.title}>
+  <div class="reader">
+    <article class="rd-page">
+      <div class="rd-top">
+        <Back />
+        <a href={`/${note.section}/`}>
+          {sections[note.section]}{" "}
+          <svg class="icon">
+            <use href="#forward" />
+          </svg>
+        </a>
+      </div>
+      <div data-pagefind-body>
+        <header>
+          <div class="rd-meta">
+            <time datetime={note.date}>{note.date.replaceAll("-", ".")}</time>
+            {note.folder && <span>{note.folder}</span>}
+            {note.tags.map((tag) => (
+              <a href={`/archive/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+            ))}
+          </div>
+          <h1 data-pagefind-meta="title">{note.title}</h1>
+        </header>
+        <div class="rd-body" set:html={html} />
+      </div>
+      <div class="rd-end" aria-hidden="true">
+        ◆
+      </div>
+      {(newer || older) && (
+        <nav class="rd-adjacent" aria-label="相邻文章">
+          {newer && (
+            <a href={newer.url}>
+              <small>上一篇</small>
+              <strong>{newer.title}</strong>
+            </a>
+          )}
+          {older && (
+            <a class="older" href={older.url}>
+              <small>下一篇</small>
+              <strong>{older.title}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+    </article>
+  </div>
+  <script>
+    if (document.querySelector(".rd-body pre.mermaid")) {
+      const { default: mermaid } = await import("mermaid");
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: "neutral",
+      });
+      await mermaid.run({ querySelector: ".rd-body pre.mermaid" });
+    }
+  </script>
+</Site>

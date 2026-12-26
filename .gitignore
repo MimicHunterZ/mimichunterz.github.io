@@ -1,0 +1,9 @@
+/node_modules/
+/.astro/
+/dist/
+/.pnpm-store/
+.DS_Store
+.env
+.env.*
+/*.log
+/content/**/.*

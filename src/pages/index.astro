@@ -1,0 +1,120 @@
+---
+import Site from "../layouts/Site.astro";
+import Wordmark from "../components/Wordmark.astro";
+import { loadVault, sections } from "../lib/vault";
+const previews = loadVault().notes.map(
+  ({ title, date, tags, section, brief, url }) => ({
+    title,
+    date: date.replaceAll("-", "."),
+    tag: tags[0] || sections[section],
+    brief,
+    url,
+  }),
+);
+---
+
+<Site home>
+  <div id="sky" aria-hidden="true">
+    <canvas id="panorama"></canvas>
+    <div id="twinkle"></div>
+  </div>
+  <section id="home" aria-label="Pocket Journal">
+    <div id="stage">
+      <div class="intro">
+        <Wordmark />
+        <p class="greeting">
+          写 Android 和 Flutter，
+          <br />
+          也记一些生活里的小事。
+        </p>
+        <section class="latest">
+          <div class="eyeline">
+            <h2>最近更新</h2>
+            <a class="see-all" href="/archive/">
+              全部文章{" "}
+              <svg class="icon">
+                <use href="#forward" />
+              </svg>
+            </a>
+          </div>
+          <div id="posts">
+            {previews.slice(0, 3).map((p) => (
+              <a class="recent" href={p.url}>
+                <time datetime={p.date.replaceAll(".", "-")}>
+                  {p.date.slice(5)}
+                </time>
+                <span>{p.title}</span>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#forward" />
+                </svg>
+              </a>
+            ))}
+            {!previews.length && <p class="empty">还没有发布文章。</p>}
+          </div>
+        </section>
+      </div>
+      <div class="instrument" aria-label="可操作的三维掌机">
+        <div class="technical" aria-hidden="true"></div>
+        <div id="shade" aria-hidden="true"></div>
+        <canvas
+          id="device"
+          aria-label="掌机，可拖动旋转、滚轮翻阅，点击屏幕阅读"
+        ></canvas>
+        <div id="grip" title="拖动旋转 · 滚轮翻阅 · 点击屏幕阅读"></div>
+        <div id="markup" hidden>
+          <svg id="leaders" aria-hidden="true"></svg>
+        </div>
+
+        <div class="controls">
+          <button id="flip" title="拖动机身可旋转，点击翻面">
+            <svg class="icon">
+              <use href="#rotate" />
+            </svg>
+            <span>翻面</span>
+          </button>
+          <button id="browse" title="滚动鼠标或按左右键翻阅">
+            <svg class="icon">
+              <use href="#dial" />
+            </svg>
+            翻阅
+          </button>
+          <button id="shuffle" title="随机打开一篇文章">
+            <svg class="icon">
+              <use href="#dice" />
+            </svg>
+            随机
+          </button>
+          <button id="disassemble" aria-expanded="false">
+            <svg class="icon">
+              <use href="#layers" />
+            </svg>
+            <span>拆开看看</span>
+          </button>
+        </div>
+        <div class="device-error" hidden>
+          此浏览器没有启用 WebGL 2。可从文章目录继续阅读。
+        </div>
+      </div>
+    </div>
+    <div class="footline">
+      <span>© {new Date().getFullYear()} MimicHunterZ</span>
+      <span class="serial">
+        <b></b>
+        <b></b>
+        <b></b> MH-01 <i></i> POCKET JOURNAL
+      </span>
+    </div>
+  </section>
+
+  <div id="transition"></div>
+  <div class="assist" role="status" aria-live="polite"></div>
+  <script
+    type="application/json"
+    id="post-data"
+    is:inline
+    set:html={JSON.stringify(previews).replaceAll("<", "\\u003c")}
+  ></script>
+  <script>
+    import "../components/handheld/index.ts";
+  </script>
+</Site>

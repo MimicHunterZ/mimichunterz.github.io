@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["**/*.ts", "**/*.js", "!**/.astro", "!**/node_modules", "!**/dist", "!**/content"] },
+  "linter": { "enabled": true },
+  "formatter": { "enabled": true }
+}
