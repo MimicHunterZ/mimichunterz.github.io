@@ -98,6 +98,7 @@ body.reading .reader {
 }
 .reader .rd-top,
 .reader .rd-demo-top,
+.reader .rd-meta,
 .reader .rd-sign {
   justify-content: space-between;
 }
@@ -124,16 +125,12 @@ body.reading .reader {
 .reader .rd-list h1 {
   font-size: clamp(38px, 4vw, 56px);
 }
-.reader .rd-count,
-.reader .rd-meta {
+.reader .rd-count {
   font: 500 13px/1.5 var(--mono);
   color: var(--label);
-}
-.reader .rd-count {
   margin-top: 8px;
 }
-.reader .rd-count::before,
-.reader .rd-meta span:first-child::before {
+.reader .rd-count::before {
   content: "";
   display: inline-block;
   width: 7px;
@@ -224,15 +221,58 @@ body.reading .reader {
   color: var(--accent);
 }
 .reader .rd-meta {
-  gap: 18px;
-  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  font-size: 14px;
+  letter-spacing: 0.005em;
 }
-.reader .rd-meta span:first-child {
+.rd-meta time {
+  letter-spacing: 0.01em;
+  color: light-dark(#4c637d, #a9b9d9);
+}
+.rd-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--label);
+}
+.rd-labels a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--label) 9%, transparent);
+  transition:
+    color 0.14s,
+    background-color 0.14s;
+}
+.rd-labels .rd-folder {
   color: var(--ink);
   font-weight: 600;
 }
+.rd-labels .rd-project {
+  color: light-dark(#a53c13, #ffa376);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.rd-labels svg {
+  flex: none;
+}
+.rd-labels a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
 .reader .rd-page header {
-  padding-bottom: 28px;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--rule);
   margin-bottom: 32px;
 }
@@ -395,9 +435,16 @@ body.reading .reader {
   .reader .rd-row span span {
     margin-top: 4px;
   }
+  .reader .rd-meta {
+    gap: 6px 12px;
+    margin-top: 13px;
+  }
+  .rd-labels a {
+    padding-inline: 8px;
+  }
   .reader .rd-page header {
     margin-bottom: 23px;
-    padding-bottom: 23px;
+    padding-bottom: 18px;
   }
   .reader .rd-body {
     font-size: 16px;
@@ -420,17 +467,13 @@ body.reading .reader {
   margin: 20px 0;
 }
 .folders a:hover,
-.rd-top a:hover,
-.rd-meta a:hover {
+.rd-top a:hover {
   color: var(--orange);
 }
 .rd-list small,
 .rd-list strong,
 .rd-page h1 {
   overflow-wrap: anywhere;
-}
-.rd-meta {
-  flex-wrap: wrap;
 }
 .rd-body img,
 .rd-body video {

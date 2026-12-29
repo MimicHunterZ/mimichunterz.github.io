@@ -36,10 +36,17 @@ export async function getStaticPaths() {
   return paths;
 }
 const { note, html, toc, older, newer } = Astro.props;
-function tagUrl(tag: string) {
+const [year, month, day] = note.date.split("-");
+const tags = new Set([note.folder, ...note.tags].filter(Boolean));
+const labels = Array.from(tags, (tag) => {
   const project = note.projectTags.includes(tag) ? projectUrl(tag) : undefined;
-  return project ?? `/archive/?tag=${encodeURIComponent(tag)}`;
-}
+  return {
+    name: project ? tag.slice("项目/".length) : tag,
+    href: project ?? `/archive/?tag=${encodeURIComponent(tag)}`,
+    isProject: Boolean(project),
+    isFolder: tag === note.folder,
+  };
+});
 ---
 
 <Site reading title={note.title} description={note.brief || note.title}>
@@ -56,14 +63,47 @@ function tagUrl(tag: string) {
       </div>
       <div data-pagefind-body class="rd-content">
         <header>
-          <div class="rd-meta">
-            <time datetime={note.date}>{note.date.replaceAll("-", ".")}</time>
-            {note.folder && <span>{note.folder}</span>}
-            {note.tags.map((tag) => (
-              <a href={tagUrl(tag)}>#{tag}</a>
-            ))}
-          </div>
           <h1 data-pagefind-meta="title">{note.title}</h1>
+          <div class="rd-meta">
+            <time datetime={note.date}>
+              {year} 年 {Number(month)} 月 {Number(day)} 日
+            </time>
+            {labels.length > 0 && (
+              <div class="rd-labels">
+                {labels.map(({ name, href, isProject, isFolder }) => (
+                  <a
+                    href={href}
+                    class:list={{
+                      "rd-folder": isFolder,
+                      "rd-project": isProject,
+                    }}
+                    title={
+                      isProject ? `${name} 项目详情` : `查看归档中的 ${name}`
+                    }
+                  >
+                    {isProject && (
+                      <svg
+                        width="15"
+                        height="16"
+                        viewBox="0 0 15 16"
+                        fill="currentColor"
+                        shape-rendering="crispEdges"
+                        aria-hidden="true"
+                      >
+                        <path d="M1 1h11v1h1v1h1v12H1z" />
+                        <path
+                          fill="var(--paper)"
+                          d="M3 3h8v5H3zM4 12h1v3H4zm3 0h1v3H7zm3 0h1v3h-1z"
+                        />
+                        <path opacity=".85" d="M4 4h6v1H4zm0 2h4v1H4z" />
+                      </svg>
+                    )}
+                    {name}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </header>
         {toc.length > 0 && <ArticleToc headings={toc} />}
         <div class="rd-body" set:html={html} />
